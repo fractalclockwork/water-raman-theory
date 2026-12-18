@@ -11,6 +11,7 @@ Writes docs/paper/figures/*.pdf and data/theory/paper_metrics.json.
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -50,11 +51,18 @@ NU_DISPLAY_MAX = 4100.0
 TRAVIS_LASER_CM1 = 20000.0  # TRAVIS default used in raman_answers.txt
 
 
-def style() -> None:
+# usetex: figure text is typeset by LaTeX with the paper's fonts (needs cm-super).
+USETEX_PREAMBLE = r"\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath}"
+
+
+def style(usetex: bool = False) -> None:
+    if usetex:
+        plt.rcParams.update({"text.usetex": True, "text.latex.preamble": USETEX_PREAMBLE})
     plt.rcParams.update(
         {
             "font.family": "serif",
-            "font.serif": ["Latin Modern Roman", "CMU Serif", "DejaVu Serif"],
+            # Exact face: "Latin Modern Roman" can resolve to the 6 pt design.
+            "font.serif": ["LM Roman 10", "DejaVu Serif"],
             "mathtext.fontset": "cm",
             "font.size": 9,
             "axes.edgecolor": INK2,
@@ -98,9 +106,14 @@ def triangle_convolve(grid: np.ndarray, y: np.ndarray, fwhm_nm: float) -> np.nda
     return np.convolve(y, k, mode="same")
 
 
-def main() -> int:
-    style()
-    FIG_DIR.mkdir(parents=True, exist_ok=True)
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--usetex", action="store_true", help="typeset figure text with LaTeX (needs cm-super)")
+    ap.add_argument("--out-dir", type=Path, default=FIG_DIR, help="where to write the figure PDFs")
+    args = ap.parse_args(argv)
+    style(usetex=args.usetex)
+    fig_dir = args.out_dir
+    fig_dir.mkdir(parents=True, exist_ok=True)
     cfg = load_config(None)
     ex = float(cfg["excitation_nm"])
     slit = float(cfg["broadening_fwhm_nm"])
@@ -215,7 +228,7 @@ def main() -> int:
     ax = axs[0]
     ax.plot(wl, resid_n, color=C_LAB, lw=1.6, marker="o", ms=3.2, zorder=3)
     ax.axvspan(lab_peak - lab_sd, lab_peak + lab_sd, color=C_LAB, alpha=0.12, lw=0)
-    ax.set_title("(a) Lab, technical mean ($n=5$), shaded $\\pm$1 s.d. of peak", loc="left", fontsize=9, color=INK)
+    ax.set_title(r"(a) Lab, technical mean ($n=5$), shaded $\pm$1 s.d. of peak", loc="left", fontsize=9, color=INK)
 
     ax = axs[1]
     gm = np.asarray(mspec["grid_nm"])
@@ -246,16 +259,16 @@ def main() -> int:
     top.set_xlabel("Raman shift (cm$^{-1}$)")
     top.set_xticks([2500, 3000, 3500, 4000])
     fig.tight_layout(h_pad=0.6)
-    fig.savefig(FIG_DIR / "spectra-three-arms.pdf")
+    fig.savefig(fig_dir / "spectra-three-arms.pdf")
     plt.close(fig)
 
     # --- Figure 2: peak ladder in Raman shift -----------------------------
     rows = [
         ("Monomer, harmonic (B3LYP/def2-SVP)", stretch_cm1, None, C_MONO),
-        ("Gas-phase fundamental $\\nu_1$ (exp.)", GAS_NU1_CM1, None, INK2),
+        (r"Gas-phase fundamental $\nu_1$ (exp.)", GAS_NU1_CM1, None, INK2),
         ("LS 55 guide (397 nm)", float(em_nm_to_stokes_cm1(397.0, ex)), None, INK2),
         ("Liquid AIMD, band maximum", raw_max, None, C_AIMD),
-        ("Lab, technical mean $\\pm$ s.d.", lab_cm1, lab_sd_cm1, C_LAB),
+        (r"Lab, technical mean $\pm$ s.d.", lab_cm1, lab_sd_cm1, C_LAB),
     ]
     fig, ax = plt.subplots(figsize=(5.2, 2.4))
     for i, (lab_txt, x, err, c) in enumerate(rows):
@@ -270,7 +283,7 @@ def main() -> int:
     ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.grid(axis="y", visible=False)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "peak-ladder.pdf")
+    fig.savefig(fig_dir / "peak-ladder.pdf")
     plt.close(fig)
 
     # --- Figure S1: full AIMD spectrum (sampling check) -------------------
@@ -285,7 +298,7 @@ def main() -> int:
     ax.set_xlabel("Raman shift (cm$^{-1}$)")
     ax.set_ylabel("Norm. intensity")
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "aimd-full-spectrum.pdf")
+    fig.savefig(fig_dir / "aimd-full-spectrum.pdf")
     plt.close(fig)
 
     print(json.dumps(metrics, indent=2))
