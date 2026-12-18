@@ -1,0 +1,38 @@
+{
+  "run_id": "20261118T035557Z",
+  "status": "frozen",
+  "science_collect": {
+    "stride": 8,
+    "dt_fs": 4.0,
+    "nyquist_cm1": 4168.53,
+    "oh_window_hit": true
+  },
+  "lab_series": "20261103-1629",
+  "excitation_nm": 350.0,
+  "lab_peak_nm_mean": 395.2,
+  "guide_em_nm": 397.0,
+  "aimd": {
+    "oh_band_max_cm1": 3322.1,
+    "oh_band_max_em_nm": 396.050135420857,
+    "delta_lab_em_nm": 0.8501354208569865,
+    "delta_guide_em_nm": 0.9498645791430249,
+    "oh_window_hit": true,
+    "nu_max_cm1": 4168.53,
+    "source_csv": "aimd/travis/spectrum_raman.csv"
+  },
+  "monomer": {
+    "functional": "B3LYP",
+    "basis": "def2-SVP",
+    "stretch_cm1": 3791.4950106887413,
+    "stretch_em_nm": 403.5523329991301,
+    "delta_lab_em_nm": 8.352332999130113
+  },
+  "artifacts": {
+    "run_dir": "data/runs/20261118T035557Z",
+    "run_report": "docs/runs/20261118T035557Z_water32_aimd.md",
+    "comparison_liquid": "data/theory/comparison_liquid.json",
+    "figure": "data/figures/water_raman_monomer_aimd_lab.png",
+    "science_csv": "aimd/travis/spectrum_raman.csv"
+  },
+  "note": "Frozen water envelope. Cite stride-8 only; archive_s20_* must not be cited. No empirical frequency scale."
+}

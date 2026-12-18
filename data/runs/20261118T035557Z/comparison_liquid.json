@@ -1,0 +1,36 @@
+{
+  "aimd": {
+    "delta_guide_em_nm": 0.9498645791430249,
+    "delta_guide_stokes_cm1": 60.41169485426508,
+    "delta_lab_em_nm": 0.8501354208569865,
+    "delta_lab_stokes_cm1": 54.31515326778526,
+    "nu_max_cm1": 4168.53,
+    "oh_band_max_cm1": 3322.1,
+    "oh_band_max_em_nm": 396.050135420857,
+    "oh_window_cm1": [
+      2800.0,
+      3800.0
+    ],
+    "oh_window_hit": true,
+    "source_csv": "/work/water-raman-theory/aimd/travis/spectrum_raman.csv"
+  },
+  "excitation_nm": 350.0,
+  "figure": "/work/water-raman-theory/data/figures/water_raman_monomer_aimd_lab.png",
+  "guide_em_nm": 397.0,
+  "guide_stokes_cm1": 3382.511694854265,
+  "lab_peak_nm_mean": 395.2,
+  "lab_series": "20261103-1629",
+  "lab_stokes_cm1": 3267.7848467322146,
+  "monomer": {
+    "basis": "def2-SVP",
+    "delta_guide_em_nm": 6.552332999130101,
+    "delta_lab_em_nm": 8.352332999130113,
+    "delta_lab_stokes_cm1": 523.7101639565267,
+    "functional": "B3LYP",
+    "stretch_cm1": 3791.4950106887413,
+    "stretch_em_nm": 403.5523329991301
+  },
+  "monomer_vs_aimd_em_nm": 7.502197578273126,
+  "monomer_vs_aimd_stokes_cm1": 469.3950106887414,
+  "note": "Monomer = gas-phase harmonic PySCF; AIMD = CP2K+TRAVIS liquid Raman. No empirical frequency scale applied."
+}

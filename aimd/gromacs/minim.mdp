@@ -1,0 +1,11 @@
+; Energy minimization — cutoffs fit educational ~0.99 nm (32 H2O) box
+integrator  = steep
+nsteps      = 5000
+emtol       = 100.0
+emstep      = 0.01
+nstlist     = 10
+cutoff-scheme = Verlet
+coulombtype = PME
+rcoulomb    = 0.45
+rvdw        = 0.45
+pbc         = xyz

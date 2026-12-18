@@ -1,0 +1,53 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.chk
+*.tmp
+.geometric/
+
+# AIMD / MD runtime artifacts
+aimd/gromacs/*.tpr
+aimd/gromacs/*.trr
+aimd/gromacs/*.xtc
+aimd/gromacs/*.edr
+aimd/gromacs/*.log
+aimd/gromacs/*.cpt
+aimd/gromacs/em.*
+aimd/gromacs/npt.*
+aimd/gromacs/nvt.*
+aimd/gromacs/water32_eq.gro
+aimd/gromacs/#*
+aimd/cp2k/*.out
+aimd/cp2k/*.bak*
+aimd/cp2k/*-RESTART*
+aimd/cp2k/*.wfn
+aimd/cp2k/eq.run.inp
+aimd/cp2k/prod.run.inp
+aimd/cp2k/water32_eq.xyz
+aimd/cp2k/water32_eq.cell
+aimd/travis/run_log.txt
+aimd/travis/spectrum_*.csv
+
+
+# Canonical science CSV is tracked despite the spectrum_* rule above
+!aimd/travis/spectrum_raman.csv
+
+# Tool backups (TRAVIS/GROMACS #N#name, Emacs #name#)
+\#*
+
+# Large trajectories / CP2K outputs (regenerable; >GitHub limits)
+aimd/cp2k/*.xyz
+aimd/travis/*.xyz
+aimd/travis/polarizability/
+aimd/travis/archive_s20_*/polarizability/
+aimd/travis/archive_s20_*/*.xyz
+data/runs/*/prod.out
+
+# Runtime state
+*.pid
+.cursor/

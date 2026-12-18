@@ -1,0 +1,1 @@
+stride=8 dt_fs=4.0 nyquist_cm1≈4169.55

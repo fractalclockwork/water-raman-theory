@@ -1,0 +1,19 @@
+#!/usr/bin/env expect
+# Template for non-interactive TRAVIS Raman setup.
+# Prompt strings differ by TRAVIS build — calibrate against `travis` interactively first.
+# Usage (from repo root, after CP2K prod): expect aimd/travis/raman.expect
+
+set timeout 300
+spawn travis
+
+# These are illustrative; adjust to match your travis binary's prompts.
+expect {
+  -re "(?i)trajectory" { send "aimd/cp2k/water32_prod-pos-1.xyz\r"; exp_continue }
+  -re "(?i)periodic" { send "x y z\r"; exp_continue }
+  -re "(?i)function" { send "raman\r"; exp_continue }
+  -re "(?i)field strength" { send "5.0e-4\r"; exp_continue }
+  -re "(?i)create.*cp2k|CP2K input" { send "y\r"; exp_continue }
+  eof
+}
+
+puts "TRAVIS expect finished — run generated CP2K field jobs, then second TRAVIS pass."

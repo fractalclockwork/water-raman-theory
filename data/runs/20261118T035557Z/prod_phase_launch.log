@@ -1,0 +1,32 @@
+ Container docker-aimd-cuda-run-c47309a5b9df Creating 
+ Container docker-aimd-cuda-run-c47309a5b9df Created 
+=== dft-spectrum AIMD container ===
+CP2K_DATA_DIR=/opt/cp2k/data
+OMP_NUM_THREADS=24
+gmx:                     :-) GROMACS - gmx, 2021.4-Ubuntu-2021.4-2 (-:
+cp2k:    CP2K version 2024.3
+travis: /usr/bin/travis
+uv:     uv 0.13.9 (x86_64-unknown-linux-gnu)
+phase=cp2k_prod
+run_id=20261118T035557Z
+date_utc=2026-11-18T18:23:22+00:00
+AIMD_MPI_RANKS=1
+AIMD_OMP_THREADS=24
+/opt/cp2k/exe/local_cuda/cp2k.psmp
+ CP2K version 2024.3
+ Source code revision git:6712648
+ cp2kflags: omp libint fftw3 libxc libgrpp pexsi elpa elpa_nvidia_gpu parallel scalapack mpi_f08 cosma quip xsmm dbcsr_acc plumed2 spglib libdftd4 sirius libvori libbqb offload_cuda spla_gemm_offloading libvdwxc hdf5
+ compiler: GCC version 11.4.0
+GPU 0: NVIDIA GeForce RTX 5060 Ti (UUID: GPU-3096e91c-cbf8-9129-6a27-8ca5dba748f8)
+[2026-11-18T18:23:22+00:00] START cp2k_prod_phase ranks=1 omp=24
+Running cp2k.psmp prod.run.inp coord=water32_prod_start.xyz (10 ps production; MPI/CUDA via your CP2K build)
+CP2K launch: bin=cp2k.psmp ranks=1 omp=24 inp=prod.run.inp
+CP2K production done → prod.out (then TRAVIS; see aimd/travis/README.md)
+[2026-11-23T18:45:41+00:00] END cp2k_prod_phase wall_s=433339
+stage=cp2k_prod
+max_md_step=20000
+target_steps=20000
+program_ended=1
+
+Prod done (or stopped). No spectrum_raman.csv yet — TRAVIS still required for real Raman.
+=== prod phase finished for 20261118T035557Z ===

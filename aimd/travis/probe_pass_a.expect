@@ -1,0 +1,35 @@
+#!/usr/bin/env expect
+# TRAVIS Pass A: create CP2K field inputs for Raman (May 2021 package).
+set timeout 3600
+log_file -a travis_pass_a_probe.log
+spawn travis -nocolor -p water32_prod-wannier.xyz
+
+expect {
+  -re {(?i)Use advanced mode} { send "no\r"; exp_continue }
+  -re {(?i)cell vector|box size|orthorhombic|X\) of the} {
+    send "9.8555\r"; exp_continue
+  }
+  -re {(?i)Y\) of the|cell vector \(Y|size.*Y} { send "9.8555\r"; exp_continue }
+  -re {(?i)Z\) of the|cell vector \(Z|size.*Z} { send "9.8555\r"; exp_continue }
+  -re {(?i)periodic} { send "x y z\r"; exp_continue }
+  -re {(?i)time step between|timestep between|fs\]} {
+    # stride-5 Wannier dump from 0.5 fs AIMD → 2.5 fs
+    send "2.5\r"; exp_continue
+  }
+  -re {(?i)first step|skip|start at} { send "\r"; exp_continue }
+  -re {(?i)core charge.*\bO\b|element O} { send "6\r"; exp_continue }
+  -re {(?i)core charge.*\bH\b|element H} { send "1\r"; exp_continue }
+  -re {(?i)bond detection|detect bonds|fixulas} { send "\r"; exp_continue }
+  -re {(?i)Which functions to compute} { send "raman\r"; exp_continue }
+  -re {(?i)create new CP2k|create new CP2K|process existing} { send "y\r"; exp_continue }
+  -re {(?i)orientational averaging} { send "no\r"; exp_continue }
+  -re {(?i)Field strength} { send "5.0e-4\r"; exp_continue }
+  -re {(?i)every n-th|n-th timestep} { send "1\r"; exp_continue }
+  -re {(?i)directory|Name of the|output} { send "raman_data\r"; exp_continue }
+  -re {(?i)\[.*\]} { send "\r"; exp_continue }
+  -re {(?i)error|could not|failed} {
+    puts "ERROR matched"; exit 1
+  }
+  eof
+}
+puts "DONE probe_pass_a"

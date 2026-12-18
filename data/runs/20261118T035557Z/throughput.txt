@@ -1,0 +1,10 @@
+stage=cp2k_prod
+max_md_step=20000
+window_steps=19997-20000
+window_seconds=120
+s_per_step_recent=40.000
+target_steps=20000
+eta_prod_remaining_h=0.00
+mpi_ranks=1
+omp_threads=24
+gpu=RTX_5060_Ti

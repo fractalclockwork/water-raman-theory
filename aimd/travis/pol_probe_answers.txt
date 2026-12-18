@@ -1,0 +1,10 @@
+no
+yes
+no
+yes
+985.55
+no
+yes
+pol
+no
+2.5

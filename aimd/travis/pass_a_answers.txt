@@ -1,0 +1,49 @@
+! TRAVIS Pass A (May 2021) — create CP2K Raman field inputs
+! 1 assign atom data to X (Wannier)? 
+no
+! 2 hide atom type X?
+yes
+! 3 advanced mode until analysis menu?
+no
+! 4 3 cell vectors same size?
+yes
+! 5 cell vector length in pm (9.8555 Angstrom)
+985.55
+! 6 create images of structural formulas?
+no
+! 7 accept these molecules?
+yes
+! 8 which functions?
+raman
+! 9 advanced mode for main part?
+no
+! 10 time between frames (fs); Wannier stride-5 from 0.5 fs AIMD
+2.5
+! 11 Raman compatibility mode?
+no
+! 12 create new CP2k input files (y) or process existing (n)?
+y
+! 13 orientational averaging?
+no
+! 14 field strength a.u.
+5.0e-4
+! 15 polarizability every n-th timestep
+1
+! 16 directory to collect Raman data
+raman_data
+! pad defaults for any trailing prompts
+yes
+
+
+
+
+
+
+
+
+
+
+
+
+
+

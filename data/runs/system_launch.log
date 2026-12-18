@@ -1,0 +1,465 @@
+ Container docker-aimd-cuda-run-b6bc3869935c Creating 
+ Container docker-aimd-cuda-run-b6bc3869935c Created 
+=== dft-spectrum AIMD container ===
+CP2K_DATA_DIR=/opt/cp2k/data
+OMP_NUM_THREADS=6
+gmx:                     :-) GROMACS - gmx, 2021.4-Ubuntu-2021.4-2 (-:
+cp2k:    CP2K version 2024.3
+cp2k.psmp present
+travis: /usr/bin/travis
+uv:     uv 0.13.9 (x86_64-unknown-linux-gnu)
+=== system AIMD run 20261118T035557Z ===
+Logs → /work/dft-spectrum/data/runs/20261118T035557Z
+run_id=20261118T035557Z
+date_utc=2026-11-18T03:55:57+00:00
+hostname=4d75c9e793e5
+AIMD_MPI_RANKS=4
+AIMD_OMP_THREADS=6
+OMP_PROC_BIND=close
+OMP_PLACES=cores
+CP2K_DATA_DIR=/opt/cp2k/data
+nproc=6
+/opt/cp2k/exe/local_cuda/cp2k.psmp
+ CP2K version 2024.3
+ Source code revision git:6712648
+ cp2kflags: omp libint fftw3 libxc libgrpp pexsi elpa elpa_nvidia_gpu parallel scalapack mpi_f08 cosma quip xsmm dbcsr_acc plumed2 spglib libdftd4 sirius libvori libbqb offload_cuda spla_gemm_offloading libvdwxc hdf5
+ compiler: GCC version 11.4.0
+ compiler options:
+/opt/cp2k/tools/toolchain/install/openmpi-5.0.5/bin/mpirun
+mpirun (Open MPI) 5.0.5
+
+Report bugs to https://www.open-mpi.org/community/help/
+--- nvidia-smi ---
+Wed Nov 18 03:55:57 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 Ti     Off |   00000000:3B:00.0  On |                  N/A |
+|  0%   36C    P0             20W /  180W |     737MiB /  16311MiB |      3%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+               total        used        free      shared  buff/cache   available
+Mem:           187Gi        31Gi        16Gi       263Mi       139Gi       155Gi
+Swap:          2.0Gi       2.0Mi       2.0Gi
+[2026-11-18T03:55:57+00:00] START gromacs
+Wrote 32 waters, L=9.8555 Å → /work/dft-spectrum/aimd/gromacs
+              :-) GROMACS - gmx grompp, 2021.4-Ubuntu-2021.4-2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx grompp, version 2021.4-Ubuntu-2021.4-2
+Executable:   /usr/bin/gmx
+Data prefix:  /usr
+Working dir:  /work/dft-spectrum/aimd/gromacs
+Command line:
+  gmx grompp -f minim.mdp -c water32_init.gro -p topol.top -o em.tpr -maxwarn 2
+
+
+NOTE 1 [file minim.mdp]:
+  You have set rlist larger than the interaction cut-off, but you also have
+  verlet-buffer-tolerance > 0. Will set rlist using verlet-buffer-tolerance.
+
+Generating 1-4 interactions: fudge = 0.5
+Number of degrees of freedom in T-Coupling group rest is 189.00
+
+NOTE 2 [file minim.mdp]:
+  The optimal PME mesh load for parallel simulations is below 0.5
+  and for highly parallel simulations between 0.25 and 0.33,
+  for higher performance, increase the cut-off and the PME grid spacing.
+
+
+
+There were 2 notes
+
+Back Off! I just backed up em.tpr to ./#em.tpr.3#
+
+GROMACS reminds you: "Big Data is like teenage sex: everyone talks about it, nobody really knows how to do it, everyone thinks everyone else is doing it, so everyone claims they are doing it..." (Dan Ariely)
+
+Setting the LD random seed to 1734000041
+
+Generated 3 of the 3 non-bonded parameter combinations
+
+Generated 3 of the 3 1-4 parameter combinations
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+Analysing residue names:
+There are:    32      Water residues
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 10x10x10, spacing 0.099 0.099 0.099
+
+Estimate for the relative computational load of the PME mesh part: 0.55
+
+This run will generate roughly 0 Mb of data
+              :-) GROMACS - gmx mdrun, 2021.4-Ubuntu-2021.4-2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx mdrun, version 2021.4-Ubuntu-2021.4-2
+Executable:   /usr/bin/gmx
+Data prefix:  /usr
+Working dir:  /work/dft-spectrum/aimd/gromacs
+Command line:
+  gmx mdrun -deffnm em
+
+
+Back Off! I just backed up em.log to ./#em.log.3#
+Compiled SIMD: SSE4.1, but for this host/run AVX_512 might be better (see
+log).
+Reading file em.tpr, VERSION 2021.4-Ubuntu-2021.4-2 (single precision)
+
+NOTE: Parallelization is limited by the small number of atoms,
+      only starting 1 thread-MPI ranks.
+      You can use the -nt and/or -ntmpi option to optimize the number of threads.
+
+Using 1 MPI thread
+
+Non-default thread affinity set, disabling internal thread affinity
+
+Using 6 OpenMP threads 
+
+
+Back Off! I just backed up em.trr to ./#em.trr.3#
+
+Back Off! I just backed up em.edr to ./#em.edr.3#
+
+Steepest Descents:
+   Tolerance (Fmax)   =  1.00000e+02
+   Number of steps    =         5000
+
+step 20: One or more water molecules can not be settled.
+Check for bad contacts and/or reduce the timestep if appropriate.
+
+Back Off! I just backed up step20b.pdb to ./#step20b.pdb.3#
+
+Back Off! I just backed up step20c.pdb to ./#step20c.pdb.3#
+Wrote pdb files with previous and current coordinates
+
+writing lowest energy coordinates.
+
+Back Off! I just backed up em.gro to ./#em.gro.3#
+
+Steepest Descents converged to Fmax < 100 in 145 steps
+Potential Energy  = -1.4941895e+03
+Maximum force     =  8.3098228e+01 on atom 90
+Norm of force     =  2.6701429e+01
+
+GROMACS reminds you: "Big Data is like teenage sex: everyone talks about it, nobody really knows how to do it, everyone thinks everyone else is doing it, so everyone claims they are doing it..." (Dan Ariely)
+
+              :-) GROMACS - gmx grompp, 2021.4-Ubuntu-2021.4-2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx grompp, version 2021.4-Ubuntu-2021.4-2
+Executable:   /usr/bin/gmx
+Data prefix:  /usr
+Working dir:  /work/dft-spectrum/aimd/gromacs
+Command line:
+  gmx grompp -f nvt.mdp -c em.gro -p topol.top -o nvt.tpr -maxwarn 2
+
+
+NOTE 1 [file nvt.mdp]:
+  You have set rlist larger than the interaction cut-off, but you also have
+  verlet-buffer-tolerance > 0. Will set rlist using verlet-buffer-tolerance.
+
+Generating 1-4 interactions: fudge = 0.5
+Number of degrees of freedom in T-Coupling group System is 189.00
+
+NOTE 2 [file nvt.mdp]:
+  The optimal PME mesh load for parallel simulations is below 0.5
+  and for highly parallel simulations between 0.25 and 0.33,
+  for higher performance, increase the cut-off and the PME grid spacing.
+
+
+
+There were 2 notes
+
+Back Off! I just backed up nvt.tpr to ./#nvt.tpr.3#
+
+GROMACS reminds you: "Big Data is like teenage sex: everyone talks about it, nobody really knows how to do it, everyone thinks everyone else is doing it, so everyone claims they are doing it..." (Dan Ariely)
+
+Setting the LD random seed to -420513365
+
+Generated 3 of the 3 non-bonded parameter combinations
+
+Generated 3 of the 3 1-4 parameter combinations
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+Velocities were taken from a Maxwell distribution at 300 K
+Analysing residue names:
+There are:    32      Water residues
+
+Determining Verlet buffer for a tolerance of 0.005 kJ/mol/ps at 300 K
+
+Calculated rlist for 1x1 atom pair-list as 0.491 nm, buffer size 0.041 nm
+
+Set rlist, assuming 4x4 atom pair-list, to 0.464 nm, buffer size 0.014 nm
+
+Note that mdrun will redetermine rlist based on the actual pair-list setup
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 10x10x10, spacing 0.099 0.099 0.099
+
+Estimate for the relative computational load of the PME mesh part: 0.56
+
+This run will generate roughly 1 Mb of data
+              :-) GROMACS - gmx mdrun, 2021.4-Ubuntu-2021.4-2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx mdrun, version 2021.4-Ubuntu-2021.4-2
+Executable:   /usr/bin/gmx
+Data prefix:  /usr
+Working dir:  /work/dft-spectrum/aimd/gromacs
+Command line:
+  gmx mdrun -deffnm nvt
+
+
+Back Off! I just backed up nvt.log to ./#nvt.log.3#
+Compiled SIMD: SSE4.1, but for this host/run AVX_512 might be better (see
+log).
+Reading file nvt.tpr, VERSION 2021.4-Ubuntu-2021.4-2 (single precision)
+
+NOTE: Parallelization is limited by the small number of atoms,
+      only starting 1 thread-MPI ranks.
+      You can use the -nt and/or -ntmpi option to optimize the number of threads.
+
+Using 1 MPI thread
+
+Non-default thread affinity set, disabling internal thread affinity
+
+Using 6 OpenMP threads 
+
+
+Back Off! I just backed up nvt.xtc to ./#nvt.xtc.3#
+
+Back Off! I just backed up nvt.edr to ./#nvt.edr.3#
+starting mdrun '32 SPC/E waters'
+500000 steps,   1000.0 ps.
+
+Writing final coordinates.
+
+Back Off! I just backed up nvt.gro to ./#nvt.gro.3#
+
+               Core t (s)   Wall t (s)        (%)
+       Time:      204.480       34.080      600.0
+                 (ns/day)    (hour/ns)
+Performance:     2535.212        0.009
+
+GROMACS reminds you: "They don't have half hours in the north" (Carl Caleman)
+
+Wrote /work/dft-spectrum/aimd/cp2k/water32_eq.xyz and /work/dft-spectrum/aimd/cp2k/water32_eq.cell
+GROMACS done → /work/dft-spectrum/aimd/gromacs/water32_eq.gro and /work/dft-spectrum/aimd/cp2k/water32_eq.xyz
+[2026-11-18T03:56:32+00:00] END gromacs wall_s=35
+[2026-11-18T03:56:32+00:00] START cp2k_eq
+Running cp2k.psmp eq.run.inp (set CP2K_DATA_DIR if basis/potentials missing)
+CP2K launch: bin=cp2k.psmp ranks=4 omp=6 inp=eq.run.inp
+CP2K equilibration done → eq.out
+[2026-11-18T16:46:29+00:00] END cp2k_eq wall_s=46197
+[2026-11-18T16:46:29+00:00] START cp2k_prod
+Running cp2k.psmp prod.run.inp (10 ps production; MPI/CUDA via your CP2K build)
+CP2K launch: bin=cp2k.psmp ranks=4 omp=6 inp=prod.run.inp
+ERROR: cuInit failed with error:  100 /opt/cp2k/src/offload/offload_library.c 57
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+ERROR: cuInit failed with error:  100 /opt/cp2k/src/offload/offload_library.c 57
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+ERROR: cuInit failed with error:  100 /opt/cp2k/src/offload/offload_library.c 57
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+ERROR: cuInit failed with error:  100 /opt/cp2k/src/offload/offload_library.c 57
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+#0  0x7c3c58948960 in ???
+#1  0x7c3c58947ac5 in ???
+#2  0x7c3c5873f51f in ???
+#3  0x7c3c587939fc in ???
+#4  0x7c3c5873f475 in ???
+#5  0x7c3c587257f2 in ???
+#0  0x7c86cdd48960 in ???
+#1  0x7c86cdd47ac5 in ???
+#2  0x7c86cdb3f51f in ???
+#3  0x7c86cdb939fc in ???
+#4  0x7c86cdb3f475 in ???
+#5  0x7c86cdb257f2 in ???
+#0  0x716d6ed48960 in ???
+#1  0x716d6ed47ac5 in ???
+#2  0x716d6eb3f51f in ???
+#3  0x716d6eb939fc in ???
+#4  0x716d6eb3f475 in ???
+#5  0x716d6eb257f2 in ???
+#6  0x58d9356d28e7 in offload_init
+	at /opt/cp2k/src/offload/offload_library.c:58
+#6  0x6382b72b68e7 in offload_init
+	at /opt/cp2k/src/offload/offload_library.c:58
+#6  0x62ceb3d018e7 in offload_init
+	at /opt/cp2k/src/offload/offload_library.c:58
+#7  0x6382b4a261fa in __f77_interface_MOD_init_cp2k
+	at /opt/cp2k/src/f77_interface.F:236
+#7  0x62ceb14711fa in __f77_interface_MOD_init_cp2k
+	at /opt/cp2k/src/f77_interface.F:236
+#7  0x58d932e421fa in __f77_interface_MOD_init_cp2k
+	at /opt/cp2k/src/f77_interface.F:236
+#8  0x62ceb0dffc23 in cp2k
+	at /opt/cp2k/src/start/cp2k.F:284
+#9  0x62ceb0c9607e in main
+	at /opt/cp2k/src/start/cp2k.F:44
+#8  0x6382b43b4c23 in cp2k
+	at /opt/cp2k/src/start/cp2k.F:284
+#9  0x6382b424b07e in main
+	at /opt/cp2k/src/start/cp2k.F:44
+#8  0x58d9327d0c23 in cp2k
+	at /opt/cp2k/src/start/cp2k.F:284
+#9  0x58d93266707e in main
+	at /opt/cp2k/src/start/cp2k.F:44
+#0  0x72d83cb48960 in ???
+#1  0x72d83cb47ac5 in ???
+#2  0x72d83c93f51f in ???
+#3  0x72d83c9939fc in ???
+#4  0x72d83c93f475 in ???
+#5  0x72d83c9257f2 in ???
+#6  0x5929206868e7 in offload_init
+	at /opt/cp2k/src/offload/offload_library.c:58
+#7  0x59291ddf61fa in __f77_interface_MOD_init_cp2k
+	at /opt/cp2k/src/f77_interface.F:236
+#8  0x59291d784c23 in cp2k
+	at /opt/cp2k/src/start/cp2k.F:284
+#9  0x59291d61b07e in main
+	at /opt/cp2k/src/start/cp2k.F:44
+--------------------------------------------------------------------------
+prterun noticed that process rank 1 with PID 1719 on node 4d75c9e793e5 exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+

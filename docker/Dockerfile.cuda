@@ -1,0 +1,49 @@
+# GPU AIMD image: official CUDA CP2K + GROMACS + TRAVIS + Python/uv
+# Base: cp2k/cp2k:2024.3_openmpi_generic_cuda_P100_psmp (OpenMPI + CUDA)
+# GROMACS / TRAVIS: Ubuntu jammy packages (versions recorded at build)
+
+FROM cp2k/cp2k:2024.3_openmpi_generic_cuda_P100_psmp
+
+LABEL org.opencontainers.image.title="water-raman-theory-aimd-cuda"
+LABEL org.opencontainers.image.description="GROMACS + CUDA CP2K + TRAVIS for liquid water Raman"
+LABEL org.opencontainers.image.source="https://github.com/fractalclockwork/water-raman-theory"
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    CP2K_DATA_DIR=/opt/cp2k/data \
+    PATH="/opt/cp2k/exe/local_cuda:/opt/cp2k/exe/local:/opt/cp2k/tools/toolchain/install/openmpi-5.0.5/bin:/usr/local/bin:${PATH}" \
+    OMP_NUM_THREADS=6 \
+    UV_LINK_MODE=copy \
+    OMPI_ALLOW_RUN_AS_ROOT=1 \
+    OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        gromacs \
+        travis \
+        python3 \
+        python3-venv \
+        python3-pip \
+        curl \
+        ca-certificates \
+        git \
+        expect \
+        vim-tiny \
+    && rm -rf /var/lib/apt/lists/* \
+    && gmx --version 2>&1 | head -1 \
+    && (travis 2>&1 | head -2 || true) \
+    && (cp2k.psmp --version 2>&1 | head -3 || true) \
+    && echo "GROMACS_PKG=$(dpkg-query -W -f='${Version}' gromacs)" \
+    && echo "TRAVIS_PKG=$(dpkg-query -W -f='${Version}' travis)" \
+    && echo "CP2K_IMAGE=cp2k/cp2k:2024.3_openmpi_generic_cuda_P100_psmp" \
+    && echo "CP2K_BIN=$(command -v cp2k.psmp)"
+
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh \
+    && ln -sf /root/.local/bin/uv /usr/local/bin/uv
+
+WORKDIR /work/water-raman-theory
+
+COPY entrypoint.sh /usr/local/bin/aimd-entrypoint.sh
+RUN chmod +x /usr/local/bin/aimd-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/aimd-entrypoint.sh"]
+CMD ["bash"]

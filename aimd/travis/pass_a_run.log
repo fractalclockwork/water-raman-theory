@@ -1,0 +1,507 @@
+[1;30m[Renaming existing File travis.log to #2#travis.log ...[0;0;0m[1;30mOK.]
+[0;0;0m
+  ________                                 __
+ /        |                               /  |
+ ########/ ______    ______    __     __  ##/    _______
+    ## |  /      \  /      \  /  \   /  | /  |  /       |
+    ## | /######  | ######  | ##  \ /##/  ## | /#######/
+    ## | ## |  ##/  /    ## |  ##  /##/   ## | ##      \
+    ## | ## |      /####### |   ## ##/    ## |  ######  |
+    ## | ## |      ##    ## |    ###/     ## | /     ##/
+    ##/  ##/        #######/      #/      ##/  #######/
+
+    TRajectory Analyzer and VISualizer  -  Open-source free software under GNU GPL v3
+
+    Copyright (c) Martin Brehm      (2009-2021), University of Halle (Saale)
+                  Martin Thomas     (2012-2021)
+                  Sascha Gehrke     (2016-2021), University of Bonn
+                  Barbara Kirchner  (2009-2021), University of Bonn
+
+    http://www.travis-analyzer.de
+
+    Please cite: J. Chem. Phys. 2020, 152 (16), 164105.         (DOI 10.1063/5.0005078 )
+                 J. Chem. Inf. Model. 2011, 51 (8), 2007-2023.  (DOI 10.1021/ci200217w )
+
+    There is absolutely no warranty on any results obtained from TRAVIS.
+
+ #  Running on 1fe86c2d30d3 at Mon Nov 23 22:56:02 2026 (PID 11)
+ #  Running in /work/dft-spectrum/aimd/travis
+ #  Version: May 21 2021, built at Sep 15 2021, 23:00:11, compiler "11.2.0", GCC 11.2.0
+ #  Target platform: Linux, __cplusplus=201703L, Compile flags: NEW_CHARGEVAR DEBUG_ARRAYS 
+ #  Compiled with OpenMP, but USE_OMP not switched on in "config.h"!
+ #  Machine: x86_64, int=4b, long=8b, addr=8b, 0xA0B0C0D0=D0,C0,B0,A0.
+ #  Home: /root,  Executable: /usr/bin/travis
+ #  Input from pass_a_answers.txt, Output is redirected
+
+    >>> Please use a color scheme with dark background or specify "-nocolor"! <<<
+
+    No configuration file found.
+    Writing default configuration to /root/.travis.conf ...
+
+    Opening position trajectory water32_prod-wannier_short.xyz ...
+
+    Trajectory contains approximately 100 frames (just a *guess* from the file size of 1427.03 KiB).
+
+    No element data found for atom "X".
+
+    224 atoms in the system: 64x H, 32x O, 128x X
+
+    System extent:  X = {   -490 ..   +485 pm }, dX = 974 pm
+      (in step 1)   Y = {   -492 ..   +490 pm }, dY = 982 pm
+                    Z = {   -486 ..   +490 pm }, dZ = 976 pm
+
+    Unrecognized atom types: X
+
+    Possibly, atom type "X" represents Wannier centers. If so, do not assign data to them.
+
+    Do you want to assign atom data to them (y/n)? [no] no
+
+    Do you want to hide atom type "X" (y/n)? [yes] yes
+
+    The "advanced mode" offers seldomly required features, including support for non-orthorhombic
+    simulation cells, NPT ensemble, non-periodic systems, user-definded virtual atoms, pseudomolecules, ...
+
+    Use the advanced mode until the analysis selection menu (y/n)? [no] no
+
+    A cell vector of 985.55 pm would result in a density of 1.0 g/cm^3.
+
+    Are the 3 cell vectors of the same size (yes/no)? [yes] yes
+    Enter length of cell vector in pm: 985.55
+
+    The box size is 985.55 x 985.55 x 985.55 pm.
+    The overall box density is 1.000014 g/cm^3.
+
+    Using the following element data:
+
+      Element | Ord. Number |  Mass / u | Cov. Radius / pm | VdW Radius / pm | Color
+    ----------|-------------|-----------|------------------|-----------------|----------
+      X       |           0 |   0.00000 |             0.00 |            0.00 | #00FFFF
+      H       |           1 |   1.00798 |            37.00 |          109.00 | #FFFFFF
+      O       |           8 |  15.99940 |            75.00 |          152.00 | #FF0000
+
+
+
+    Initialized spatial domain engine with 5 x 5 x 5 cells, min. diameter = 172 pm.
+
+    Molecule recognition [########################]
+
+    32 molecules found.
+
+    Sorting atom types...
+    Setting up bond lists...
+    Building atom codes...
+    Creating refined topological atom order...
+      [################################] Done.
+    Creating bond list...
+    Creating angle list...
+    Grouping together equivalent molecules...
+    Found 1 unique molecule types.
+    Sorting molecule types by molecular mass...
+    Found 0 rings.
+    Molecule recognition finished.
+
+Output of bond matrices:
+
+*** Molecule 1: H2O; Representant 1; Distances in pm ***
+
+    H1  H2  O1 
+H1  ***  -   98 
+H2   -  *** 101 
+O1   98 101 *** 
+
+    Atoms H1, H2 are equivalent.
+
+
+*** The following 1 kind of molecules has been recognized:
+    (ordered by molecular mass)
+
+  - Molecule 1:  H2O (32 pieces, 18.02 g/mol)
+      (2 noneq. atoms, 1 noneq. bond, 1 noneq. angle)
+      Concentration:  55.508959 mol/liter
+
+
+    If you switch on "USE_OPENBABEL" in config.h, TRAVIS can print SMILES strings of your molecules.
+
+    You can create images of the structural formulas with the atom labels for easier
+    identification of the atoms (requires installed GraphViz package - see www.graphviz.org).
+
+    Create images of the structural formulas (y/n)? [no] no
+
+    Accept these molecules (y) or change something (n)? [yes] yes
+
+    Uniting molecules which have been broken by wrapping...
+      - Molecule H2O[3] united, 1 bonds unwrapped.
+      - Molecule H2O[6] united, 2 bonds unwrapped.
+      - Molecule H2O[9] united, 1 bonds unwrapped.
+      - Molecule H2O[11] united, 1 bonds unwrapped.
+      - Molecule H2O[16] united, 1 bonds unwrapped.
+      - Molecule H2O[22] united, 1 bonds unwrapped.
+      - Molecule H2O[25] united, 2 bonds unwrapped.
+
+    Determining maximum molecular diameters...
+
+    Found the following maximal molecular diameters:
+
+      (*) Molecule 1 (H2O):    169.35 pm
+
+
+    The atoms are currently ordered by topological priority.
+
+    Defining virtual atom #1 as molecular Center of Geometry:
+      - H2O...
+
+    Defining virtual atom #2 as molecular Center of Mass:
+      - H2O...
+
+    Defining molecular dipole vectors:
+
+      The last virtual atom of each molecule is defined as the tip of the dipole vector
+      starting in center of mass (#2). 1 Debye corresponds to 100 pm of vector length.
+      Only useful if dipole/charge data is provided. Otherwise vector has always length of zero.
+
+      - Dipole vector #2 --> #3 in H2O ...
+
+>>> 3 virtual atoms have been defined: >>>
+
+    #1 in H2O: Center of Geometry.
+    #2 in H2O: Center of Mass.
+
+    #3 in H2O - tip of molecular dipole vector starting in #2.
+
+<<< End of virtual atoms <<<
+
+
+>>> List of functions <<<
+
+ *** Static (time independent) Functions
+ cdf      - Combined Distribution Function
+ rdf      - Radial Distribution Function
+ adf      - Angular Distribution Function
+ ddf      - Dihedral Distribution Function
+ pldf     - Point-Plane Distance Distribution
+ lidf     - Point-Line Distance Distribution
+ plproj   - Plane Projection Distribution
+ dprof    - Fixed Plane Density Profile
+ fpp      - Fixed Plane Projection
+ dens     - Density Distribution Function
+ sdf      - Spatial Distribution Function
+ psdf     - Pseudo SDF (only 2 ref. atoms)
+ dip      - Dipole Distribution Function
+ cond     - Evaluate Structural Condition
+ sfac     - Compute Structure Factor
+ agtopo   - Aggregation Topology Analysis
+ cmat     - Contact Matrix / Connection Matrix
+ geodens  - Particle Density inside Geometric Object
+
+ *** Dynamic (time dependent) Functions
+ vdf      - Velocity Distribution Function
+ fdf      - Force Distribution Function
+ msd      - Mean Square Displacement / Diffusion Coefficients
+ acf      - Velocity Autocorrelation Functions
+ rdyn     - Vector Reorientation Dynamics
+ vhcf     - Van Hove Correlation Function
+ aggr     - Aggregation Functions (DACF, DLDF, DDisp)
+ hbond    - Hydrogen Bond Dynamics
+ ionpair  - Diffusion Corrected Ion Pair Dynamics
+ tddf     - Time Dependent Distribution Functions
+
+ *** Spectroscopic Functions
+ spec     - New Spectroscopy Module (IR, Raman, VCD, ROA)
+ power    - Calculate Power Spectrum
+ nc       - Normal Coordinate Analysis
+ ir       - (old) Calculate IR Spectrum
+ raman    - (old) Calculate Raman Spectrum
+ vcd      - (old) Calculate VCD Spectrum
+ drst     - Save Dipole Restart File
+ mrst     - Save Magnetic Moment Restart File
+ pol      - Set up Polarizability Calculation
+
+ *** Miscellaneous Functions
+ env      - Save Trajectory of RM Environment / TDO Plot
+ proc     - Save Processed Trajectory
+ cut      - Cut Clusters
+ reg      - Region-specific Analysis
+ chi      - Chirality Analysis
+ eck      - Transform to Eckart Frame
+ swan     - Sort Wannier Centers
+ voro     - Basic Voronoi Analysis
+ vori     - Voronoi Integration Functions
+ vorochg  - Voronoi Charge Optimization
+ doma     - Domain Analysis
+ order    - Order Parameters
+ hole     - Hole Theory based Analysis
+
+   (You may specify multiple analyses at once, but
+    the safe way is to perform only one kind of analysis at a time.)
+
+    Which functions to compute (comma separated)? raman
+
+ raman   - (old) Calculate Raman Spectrum
+
+    The advanced mode includes some options which are quite powerful,
+    yet possibly weird or seldomly required.
+
+    Use the advanced mode for the main part (y/n)? [no] no
+
+    Enter the physical time distance between successive trajectory frames in fs: [0.5] 2.5
+
+
+>>> Dipole Definition >>>
+
+    There are the following possibilities to provide dipole moments:
+    (1) Calculate dipole moments from Wannier centers
+        (These need to be atoms in the trajectory)
+    (2) Read dipole moments from an external file
+        (This file is expected to contain one line per timestep
+         with the three dipole vector components separated by spaces)
+    (3) Read dipole moments from the trajectory file
+        (These need to be specified in the comment line)
+    (4) Calculate dipole moments from fixed atomic partial charges
+    (5) Calculate dipole moments from fluctuating atomic partial charges
+        (These need to be in the fourth column of the trajectory)
+    (6) Calculate dipole moments from Voronoi partial charges
+        (This requires volumetric electron density data)
+    (7) Calculate Voronoi dipole moments
+        (This requires volumetric electron density data)
+    (8) Load a dipole restart file
+
+    The following dipole modes can be set for all molecules at once: 1, 5, 6, 7, 8
+    Which dipole mode to set for all molecules at once? [none] no
+Invalid input. Enter an integer number between 0 and 8.
+    Which dipole mode to set for all molecules at once? [none] y
+Invalid input. Enter an integer number between 0 and 8.
+    Which dipole mode to set for all molecules at once? [none] no
+Invalid input. Enter an integer number between 0 and 8.
+    Which dipole mode to set for all molecules at once? [none] 5.0e-4
+Invalid input. Enter an integer number between 0 and 8.
+    Which dipole mode to set for all molecules at once? [none] 1
+
+  > Wannier Centers >
+
+    Atom type X is excluded from the system, probably these are the Wannier centers.
+
+    Which atom label do the wannier centers have (H, O, X)? [X] raman_data
+    Invalid input.
+    Which atom label do the wannier centers have (H, O, X)? [X] yes
+    Invalid input.
+    Which atom label do the wannier centers have (H, O, X)? [X] <RETURN>
+
+    Enter the negative charge of the Wannier centers (without sign): [2.0] <RETURN>
+
+  > Core Charge Definition >
+
+    Please mind pseudopotentials while entering core charges.
+
+    Enter core charge for atom type H: [1.0] <RETURN>
+    Enter core charge for atom type O: [6.0] <RETURN>
+
+  < End Core Charge Definition <
+
+  - Wannier center 97 belongs to H2O[11] O1 (34 pm).
+  - Wannier center 98 belongs to H2O[3] O1 (33 pm).
+  - Wannier center 99 belongs to H2O[11] O1 (51 pm).
+  - Wannier center 100 belongs to H2O[13] O1 (51 pm).
+  - Wannier center 101 belongs to H2O[11] O1 (50 pm).
+  - Wannier center 102 belongs to H2O[3] O1 (50 pm).
+  - Wannier center 103 belongs to H2O[3] O1 (50 pm).
+  - Wannier center 104 belongs to H2O[11] O1 (32 pm).
+  - Wannier center 105 belongs to H2O[13] O1 (33 pm).
+  - Wannier center 106 belongs to H2O[3] O1 (33 pm).
+  - Wannier center 107 belongs to H2O[27] O1 (34 pm).
+  - Wannier center 108 belongs to H2O[25] H2 (49 pm).
+  - Wannier center 109 belongs to H2O[13] H2 (49 pm).
+  - Wannier center 110 belongs to H2O[24] O1 (34 pm).
+  - Wannier center 111 belongs to H2O[27] O1 (51 pm).
+  - Wannier center 112 belongs to H2O[13] O1 (33 pm).
+  - Wannier center 113 belongs to H2O[16] H2 (47 pm).
+  - Wannier center 114 belongs to H2O[27] O1 (31 pm).
+  - Wannier center 115 belongs to H2O[24] H2 (48 pm).
+  - Wannier center 116 belongs to H2O[24] O1 (30 pm).
+  - Wannier center 117 belongs to H2O[25] O1 (34 pm).
+  - Wannier center 118 belongs to H2O[25] O1 (32 pm).
+  - Wannier center 119 belongs to H2O[24] H1 (46 pm).
+  - Wannier center 120 belongs to H2O[27] H2 (48 pm).
+  - Wannier center 121 belongs to H2O[4] O1 (33 pm).
+  - Wannier center 122 belongs to H2O[16] O1 (30 pm).
+  - Wannier center 123 belongs to H2O[25] H1 (48 pm).
+  - Wannier center 124 belongs to H2O[16] H1 (45 pm).
+  - Wannier center 125 belongs to H2O[17] H2 (49 pm).
+  - Wannier center 126 belongs to H2O[20] H1 (45 pm).
+  - Wannier center 127 belongs to H2O[4] H1 (45 pm).
+  - Wannier center 128 belongs to H2O[16] O1 (31 pm).
+  - Wannier center 129 belongs to H2O[4] H2 (51 pm).
+  - Wannier center 130 belongs to H2O[17] O1 (33 pm).
+  - Wannier center 131 belongs to H2O[20] O1 (32 pm).
+  - Wannier center 132 belongs to H2O[6] O1 (31 pm).
+  - Wannier center 133 belongs to H2O[20] O1 (31 pm).
+  - Wannier center 134 belongs to H2O[17] H1 (47 pm).
+  - Wannier center 135 belongs to H2O[4] O1 (33 pm).
+  - Wannier center 136 belongs to H2O[31] O1 (33 pm).
+  - Wannier center 137 belongs to H2O[6] O1 (31 pm).
+  - Wannier center 138 belongs to H2O[5] H2 (48 pm).
+  - Wannier center 139 belongs to H2O[6] H2 (47 pm).
+  - Wannier center 140 belongs to H2O[29] H1 (49 pm).
+  - Wannier center 141 belongs to H2O[20] H2 (47 pm).
+  - Wannier center 142 belongs to H2O[17] O1 (31 pm).
+  - Wannier center 143 belongs to H2O[7] H1 (45 pm).
+  - Wannier center 144 belongs to H2O[14] O1 (30 pm).
+  - Wannier center 145 belongs to H2O[6] H1 (48 pm).
+  - Wannier center 146 belongs to H2O[22] H1 (50 pm).
+  - Wannier center 147 belongs to H2O[8] H1 (45 pm).
+  - Wannier center 148 belongs to H2O[31] O1 (32 pm).
+  - Wannier center 149 belongs to H2O[31] O1 (50 pm).
+  - Wannier center 150 belongs to H2O[7] O1 (32 pm).
+  - Wannier center 151 belongs to H2O[28] O1 (33 pm).
+  - Wannier center 152 belongs to H2O[5] O1 (32 pm).
+  - Wannier center 153 belongs to H2O[14] O1 (34 pm).
+  - Wannier center 154 belongs to H2O[2] H1 (49 pm).
+  - Wannier center 155 belongs to H2O[29] O1 (33 pm).
+  - Wannier center 156 belongs to H2O[5] H1 (46 pm).
+  - Wannier center 157 belongs to H2O[7] O1 (32 pm).
+  - Wannier center 158 belongs to H2O[15] O1 (33 pm).
+  - Wannier center 159 belongs to H2O[29] H2 (47 pm).
+  - Wannier center 160 belongs to H2O[14] H1 (48 pm).
+  - Wannier center 161 belongs to H2O[31] H2 (50 pm).
+  - Wannier center 162 belongs to H2O[32] O1 (33 pm).
+  - Wannier center 163 belongs to H2O[23] O1 (50 pm).
+  - Wannier center 164 belongs to H2O[8] O1 (34 pm).
+  - Wannier center 165 belongs to H2O[22] O1 (31 pm).
+  - Wannier center 166 belongs to H2O[18] H2 (47 pm).
+  - Wannier center 167 belongs to H2O[28] H1 (45 pm).
+  - Wannier center 168 belongs to H2O[7] H2 (47 pm).
+  - Wannier center 169 belongs to H2O[2] O1 (31 pm).
+  - Wannier center 170 belongs to H2O[14] H2 (46 pm).
+  - Wannier center 171 belongs to H2O[22] O1 (32 pm).
+  - Wannier center 172 belongs to H2O[15] H1 (50 pm).
+  - Wannier center 173 belongs to H2O[2] O1 (34 pm).
+  - Wannier center 174 belongs to H2O[29] O1 (33 pm).
+  - Wannier center 175 belongs to H2O[8] H2 (50 pm).
+  - Wannier center 176 belongs to H2O[28] O1 (48 pm).
+  - Wannier center 177 belongs to H2O[32] O1 (32 pm).
+  - Wannier center 178 belongs to H2O[5] O1 (33 pm).
+  - Wannier center 179 belongs to H2O[15] O1 (32 pm).
+  - Wannier center 180 belongs to H2O[23] O1 (31 pm).
+  - Wannier center 181 belongs to H2O[32] H2 (48 pm).
+  - Wannier center 182 belongs to H2O[18] O1 (31 pm).
+  - Wannier center 183 belongs to H2O[23] H2 (46 pm).
+  - Wannier center 184 belongs to H2O[9] O1 (51 pm).
+  - Wannier center 185 belongs to H2O[18] O1 (32 pm).
+  - Wannier center 186 belongs to H2O[8] O1 (31 pm).
+  - Wannier center 187 belongs to H2O[28] O1 (32 pm).
+  - Wannier center 188 belongs to H2O[22] H2 (45 pm).
+  - Wannier center 189 belongs to H2O[2] H2 (47 pm).
+  - Wannier center 190 belongs to H2O[30] H2 (50 pm).
+  - Wannier center 191 belongs to H2O[26] O1 (31 pm).
+  - Wannier center 192 belongs to H2O[9] H2 (49 pm).
+  - Wannier center 193 belongs to H2O[15] H2 (47 pm).
+  - Wannier center 194 belongs to H2O[32] H1 (49 pm).
+  - Wannier center 195 belongs to H2O[18] O1 (50 pm).
+  - Wannier center 196 belongs to H2O[9] O1 (34 pm).
+  - Wannier center 197 belongs to H2O[26] H2 (47 pm).
+  - Wannier center 198 belongs to H2O[23] O1 (32 pm).
+  - Wannier center 199 belongs to H2O[26] O1 (32 pm).
+  - Wannier center 200 belongs to H2O[30] O1 (51 pm).
+  - Wannier center 201 belongs to H2O[30] O1 (34 pm).
+  - Wannier center 202 belongs to H2O[1] H1 (48 pm).
+  - Wannier center 203 belongs to H2O[9] O1 (32 pm).
+  - Wannier center 204 belongs to H2O[19] O1 (33 pm).
+  - Wannier center 205 belongs to H2O[26] H1 (49 pm).
+  - Wannier center 206 belongs to H2O[30] O1 (34 pm).
+  - Wannier center 207 belongs to H2O[1] O1 (32 pm).
+  - Wannier center 208 belongs to H2O[19] H1 (47 pm).
+  - Wannier center 209 belongs to H2O[12] H1 (47 pm).
+  - Wannier center 210 belongs to H2O[19] O1 (31 pm).
+  - Wannier center 211 belongs to H2O[1] H2 (49 pm).
+  - Wannier center 212 belongs to H2O[12] O1 (31 pm).
+  - Wannier center 213 belongs to H2O[12] O1 (31 pm).
+  - Wannier center 214 belongs to H2O[1] O1 (32 pm).
+  - Wannier center 215 belongs to H2O[19] H2 (50 pm).
+  - Wannier center 216 belongs to H2O[12] H2 (45 pm).
+  - Wannier center 217 belongs to H2O[10] H2 (50 pm).
+  - Wannier center 218 belongs to H2O[21] O1 (33 pm).
+  - Wannier center 219 belongs to H2O[10] H1 (47 pm).
+  - Wannier center 220 belongs to H2O[10] O1 (33 pm).
+  - Wannier center 221 belongs to H2O[21] O1 (51 pm).
+  - Wannier center 222 belongs to H2O[21] O1 (33 pm).
+  - Wannier center 223 belongs to H2O[10] O1 (31 pm).
+  - Wannier center 224 belongs to H2O[21] H1 (50 pm).
+
+
+  - Molecule H2O contains 4 wannier centers. Total charge is 8.00 - 8.00 = 0.00
+
+  < End Wannier Centers <
+
+    The following dipole modes are set up:
+
+      H2O - 1 (Wannier centers)
+
+    Change dipole mode for a molecule (y/n)? [no] <RETURN>
+
+  - H2O:  Dipole reference point is #1.
+
+    Calculating dipole moments from first time step...
+
+  - H2O:  Min.      2.11292, Max.       3.3045, Avg.      2.84099 Debye.
+        Cartesian dipole vector of first molecule is ( -0.316661 |  2.59756 |  1.26495 ) Debye.
+
+
+<<< End of Dipole Definition <<<
+
+
+
+>>> Polarizability Definition >>>
+
+    There are the following possibilities to provide polarizabilities:
+    (1) Read polarizabilities from an external file
+    Calculate polarizabilities by finite differences of dipole moments and
+    (2) get dipole moments from Wannier centers
+    (3) use Voronoi dipole moments
+    (4) load dipole restart files
+
+    Which polarizability mode to set? [2] <RETURN>
+
+
+    This implementation requires a sub-directory (per default "polarizability")
+    with some of the following files inside of it:
+
+      (1) polarizability_xp-wannier.xyz
+      (2) polarizability_xn-wannier.xyz
+      (3) polarizability_yp-wannier.xyz
+      (4) polarizability_yn-wannier.xyz
+      (5) polarizability_zp-wannier.xyz
+      (6) polarizability_zn-wannier.xyz
+
+    Each file needs to be a trajectory with Wannier centers under the influence of an
+    external electrical field in the specified direction (X/Y/Z, p="positive", n="negative").
+    The file names are hard-coded and need to match exactly.
+    To use forward differences, leave out the "negative" files (2,4,6).
+    To use isotropic averaging, leave out the Y and Z field directions (3-6).
+
+    Enter the name of the polarizability directory: [polarizability] <RETURN>
+Could not find directory "polarizability".
+    Enter the name of the polarizability directory: [polarizability] <RETURN>
+Could not find directory "polarizability".
+    Enter the name of the polarizability directory: [polarizability] <RETURN>
+Could not find directory "polarizability".
+    Enter the name of the polarizability directory: [polarizability] <RETURN>
+Could not find directory "polarizability".
+    Enter the name of the polarizability directory: [polarizability] <RETURN>
+Could not find directory "polarizability".
+    Enter the name of the polarizability directory: [polarizability] <RETURN>
+Could not find directory "polarizability".
+    Enter the name of the polarizability directory: [polarizability] <RETURN>
+Could not find directory "polarizability".
+    Enter the name of the polarizability directory: [polarizability] <RETURN>
+Could not find directory "polarizability".
+    Enter the name of the polarizability directory: [polarizability] 
+End of input file reached. Switching to keyboard input.
+
+    Do you want to write an input file for this session (y/n)? [yes] 
+Error while reading input from stdin (probably end of input file reached).
+
+Your redirected input file seems to have not enough lines.
+The Operating System does not allow console applications with redirected input
+to access the keyboard, so you cannot enter the missing lines per hand.
+
+TRAVIS has to stop here. I'm sorry. Use the -i flag instead for reading input files.
+

@@ -1,0 +1,20 @@
+; Topology for 32 SPC/E waters (educational AIMD pre-eq)
+; SPC/E — Berendsen et al., J. Phys. Chem. 91, 6269 (1987)
+
+[ defaults ]
+; nbfunc  comb-rule  gen-pairs  fudgeLJ  fudgeQQ
+1         2          yes        0.5      0.8333
+
+[ atomtypes ]
+; name     at.num  mass     charge  ptype  sigma      epsilon
+  OW_spce  8       15.9994  0.000   A      0.316557   0.650194
+  HW_spce  1        1.0080  0.000   A      0.00000    0.00000
+
+#include "spce.itp"
+
+[ system ]
+32 SPC/E waters
+
+[ molecules ]
+; compound   #mols
+SOL          32

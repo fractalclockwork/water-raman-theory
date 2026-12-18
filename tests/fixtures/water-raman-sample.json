@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "experiment": "water-raman",
+  "series_id": "fixture",
+  "replicate_kind": "technical",
+  "ls55_optics": {
+    "ex_nm": 350.0,
+    "em_lo": 380.0,
+    "em_hi": 420.0
+  },
+  "review_analysis": {
+    "guide_nm": 397.0,
+    "peak": {
+      "observed_nm": 396.0,
+      "observed_intensity": 18953.0
+    }
+  },
+  "peak": {
+    "observed_nm": 396.0,
+    "observed_intensity": 18953.0
+  },
+  "peaks": [
+    {
+      "label": "Water Raman ~397 (max)",
+      "guide_nm": 397.0,
+      "observed_nm": 396.0,
+      "observed_intensity": 18953.0
+    }
+  ]
+}

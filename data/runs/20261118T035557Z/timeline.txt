@@ -1,0 +1,32 @@
+[2026-11-18T03:55:57+00:00] START gromacs
+[2026-11-18T03:56:32+00:00] END gromacs wall_s=35
+[2026-11-18T03:56:32+00:00] START cp2k_eq
+[2026-11-18T04:06:08+00:00] REPORT_WRITTEN eq_step=17 job_continues=1
+[2026-11-18T16:46:29+00:00] END cp2k_eq wall_s=46197
+[2026-11-18T16:46:29+00:00] START cp2k_prod
+[2026-11-18T18:23:22+00:00] START cp2k_prod_phase ranks=1 omp=24
+[2026-11-19T02:23:30Z] PROGRESS prod_step=1278 pct=6.39 s_per_step=24.0
+[2026-11-23T18:45:41+00:00] END cp2k_prod_phase wall_s=433339
+[2026-11-23T22:57:07+00:00] START field_xp
+[2026-11-24T04:54:34+00:00] END field_xp
+[2026-11-24T04:55:54+00:00] field_xp ended — launching TRAVIS finish
+[2026-11-24T04:55:55+00:00] START travis_raman_pass_b
+[2026-11-24T04:55:55+00:00] END travis_raman_pass_b
+[2026-11-24T17:45:11+00:00] START travis_raman_pass_b
+[2026-11-24T17:45:11+00:00] END travis_raman_pass_b
+[2026-11-24T17:45:20+00:00] START travis_raman_pass_b
+[2026-11-24T17:45:20+00:00] END travis_raman_pass_b
+[2026-11-24T17:45:31+00:00] START travis_raman_pass_b
+[2026-11-24T17:45:45+00:00] START travis_raman_pass_b
+[2026-11-24T17:45:45+00:00] END travis_raman_pass_b
+[2026-11-24T17:46:18+00:00] TRAVIS raman CSV → Stokes/compare (unpol; ACF 512)
+[2026-11-24T19:04:14+00:00] START concat_wannier stride=8
+Wrote 2501 frames → aimd/travis/water32_prod-wannier_s8.xyz (from 20001 source files)
+[2026-11-24T19:04:15+00:00] END concat_wannier
+[2026-11-24T19:05:01+00:00] END travis_pol stride=8 frames=2501
+[2026-11-24T19:05:09+00:00] LAUNCHED field_xp stride8 (est ~15h)
+[2026-11-24T19:05:35+00:00] LAUNCHED field_xp stride8 (compose cuda, est ~15h)
+[2026-11-24T19:05:36+00:00] START field_xp omp=24
+[2026-11-25T05:59:30+00:00] END field_xp
+[2026-11-25T05:59:30+00:00] START travis_raman_pass_b traj=water32_prod-wannier_current.xyz
+[2026-11-25T05:59:31+00:00] END travis_raman_pass_b

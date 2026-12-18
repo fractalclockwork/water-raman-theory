@@ -1,0 +1,7 @@
+Lab:     395.20 nm
+Guide:   397.00 nm
+Monomer: 3791.5 cm⁻¹ → 403.55 nm  |Δlab|=8.35 nm
+AIMD:    3322.1 cm⁻¹ → 396.05 nm  |Δlab|=0.85 nm
+Figure:  /work/dft-spectrum/data/figures/water_raman_monomer_aimd_lab.png
+Wrote /work/dft-spectrum/data/theory/comparison_liquid.json
+Monomer = gas-phase harmonic PySCF; AIMD = CP2K+TRAVIS liquid Raman. No empirical frequency scale applied.

@@ -1,0 +1,44 @@
+! TRAVIS Pass B — Raman from field Wannier (stride-8 / 4 fs; Nyquist ~4169 cm^-1)
+! Requires polarizability/polarizability_xp-wannier.xyz (forward diff, X only)
+! ACF depth 2048 ≤ ~2499 evaluated frames. Blank = default.
+no
+yes
+no
+yes
+985.55
+no
+yes
+raman
+no
+4.0
+
+no
+2
+X
+2.0
+1.0
+6.0
+polarizability
+no
+0.0005
+2
+2048
+4169.55
+20000.0
+300.0
+no
+no
+no
+no
+1
+
+1
+no
+
+
+
+
+
+
+
+

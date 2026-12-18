@@ -1,0 +1,40 @@
+{
+  "closest_stretch_cm1": 3791.4950106887413,
+  "closest_stretch_em_nm": 403.5523329991301,
+  "delta_guide_em_nm": 6.552332999130101,
+  "delta_guide_stokes_cm1": 408.98331583447634,
+  "excitation_nm": 350.0,
+  "figure": "/home/plastic/Data/src/water-raman-theory/data/figures/water_raman_theory_vs_lab.png",
+  "fwhm_nm": 10.0,
+  "guide_em_nm": 397.0,
+  "guide_stokes_cm1": 3382.511694854265,
+  "lab_n_technical": 5,
+  "lab_peak_nm_mean": 395.2,
+  "lab_series": "20261103-1629",
+  "lab_stokes_cm1": 3267.7848467322146,
+  "mae_em_nm": 8.352332999130113,
+  "mae_stokes_cm1": 523.7101639565267,
+  "note": "Raw gas-phase harmonic DFT (no empirical frequency scale or liquid shift). Offset vs liquid lab/guide is expected; see docs/THEORY.md.",
+  "theory_basis": "def2-SVP",
+  "theory_functional": "B3LYP",
+  "theory_modes": [
+    {
+      "em_nm": 371.2952718756895,
+      "frequency_cm1": 1638.6859337899687,
+      "raman_activity_norm": 0.09160286428394994
+    },
+    {
+      "em_nm": 403.5523329991301,
+      "frequency_cm1": 3791.4950106887413,
+      "raman_activity_norm": 1.0
+    },
+    {
+      "em_nm": 405.10746481777585,
+      "frequency_cm1": 3886.620542778276,
+      "raman_activity_norm": 0.4942929776628176
+    }
+  ],
+  "theory_stretch_activity_norm": 1.0,
+  "theory_stretch_cm1": 3791.4950106887413,
+  "theory_stretch_em_nm": 403.5523329991301
+}

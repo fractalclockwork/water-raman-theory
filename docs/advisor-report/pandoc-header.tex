@@ -1,0 +1,27 @@
+% US Letter: prevent figure overflow at page bottoms.
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{flafter}
+\usepackage{etoolbox}
+\makeatletter
+% Cap figure graphics well below \textheight so a mid-page float still fits
+% with its caption (Pandoc often also passes height=\textheight).
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{0.32\textheight}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Do not park large figures at the bottom of a short remaining column.
+\def\fps@figure{tp}
+\def\fps@table{tp}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.2}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{2}
+\setcounter{totalnumber}{3}
+\setcounter{bottomnumber}{0}
+% Every figure: re-assert size caps (overrides earlier template Gin keys).
+\AtBeginEnvironment{figure}{%
+  \setkeys{Gin}{width=0.92\linewidth,height=0.32\textheight,keepaspectratio}%
+}
+\makeatother

@@ -1,0 +1,48 @@
+# Educational AIMD e2e: GROMACS + CP2K + TRAVIS
+# Usage (from repo root):
+#   docker compose -f docker/docker-compose.yml build aimd
+#   docker compose -f docker/docker-compose.yml --profile cuda build aimd-cuda
+#   docker compose -f docker/docker-compose.yml run --rm aimd ./scripts/docker_e2e.sh smoke
+#   docker compose -f docker/docker-compose.yml --profile cuda run --rm --gpus all aimd-cuda \
+#     ./scripts/run_aimd_system.sh
+
+services:
+  aimd:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: water-raman-theory-aimd:2024.3
+    working_dir: /work/water-raman-theory
+    volumes:
+      - ..:/work/water-raman-theory
+    shm_size: "2gb"
+    environment:
+      OMP_NUM_THREADS: "${OMP_NUM_THREADS:-4}"
+      AIMD_MPI_RANKS: "${AIMD_MPI_RANKS:-8}"
+      AIMD_OMP_THREADS: "${AIMD_OMP_THREADS:-6}"
+      CP2K_DATA_DIR: /opt/cp2k/data
+      UV_LINK_MODE: copy
+    stdin_open: true
+    tty: true
+
+  aimd-cuda:
+    profiles: ["cuda"]
+    build:
+      context: .
+      dockerfile: Dockerfile.cuda
+    image: water-raman-theory-aimd:2024.3-cuda
+    working_dir: /work/water-raman-theory
+    volumes:
+      - ..:/work/water-raman-theory
+    shm_size: "2gb"
+    gpus: all
+    environment:
+      OMP_NUM_THREADS: "${OMP_NUM_THREADS:-6}"
+      AIMD_MPI_RANKS: "${AIMD_MPI_RANKS:-4}"
+      AIMD_OMP_THREADS: "${AIMD_OMP_THREADS:-6}"
+      CP2K_DATA_DIR: /opt/cp2k/data
+      UV_LINK_MODE: copy
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    stdin_open: true
+    tty: true

@@ -1,0 +1,67 @@
+# DFT water Raman workflow configuration
+# Every numeric choice must be justified by experiment or literature
+# (see docs/THEORY.md and docs/AIMD_LIQUID_RAMAN.md).
+
+# --- Gas-phase monomer (PySCF educational baseline) ---
+# B3LYP: Scott & Radom, J. Phys. Chem. 100, 16502 (1996) context for DFT vib.
+# def2-SVP: Weigend & Ahlrichs, Phys. Chem. Chem. Phys. 7, 3297 (2005).
+functional: B3LYP
+basis: def2-SVP
+charge: 0
+spin: 0
+
+# Lab comparison (spectrometer-lab series 20261103-1629)
+# Ex 350 nm / guide 397 nm: LS 55 water-Raman check; spectrometer-lab docs.
+excitation_nm: 350.0
+guide_em_nm: 397.0
+lab_series: "20261103-1629"
+lab_experiment: water-raman
+lab_repo: fractalclockwork/spectrometer-lab
+lab_ref: main
+
+opt_maxsteps: 100
+conv_tol: 1.0e-8
+
+# Monomer display broadening = lab Em slit (10 nm); visualization only.
+broadening_fwhm_nm: 10.0
+em_grid_lo_nm: 380.0
+em_grid_hi_nm: 420.0
+em_grid_step_nm: 0.5
+
+# --- Liquid AIMD (CP2K + TRAVIS); see docs/AIMD_LIQUID_RAMAN.md ---
+aimd:
+  # 32 waters: standard CP2K/TRAVIS teaching box
+  n_water: 32
+  # Ambient liquid water
+  temperature_K: 300.0
+  density_g_cm3: 1.0
+  # SPC/E: open rigid water model for classical pre-equilibration
+  ff_water_model: spce
+  ff_pre_eq_ns: 1.0
+  # BLYP-D3 + DZVP-MOLOPT-SR: common CP2K water / TRAVIS practice
+  functional: BLYP-D3
+  basis: DZVP-MOLOPT-SR-GTH
+  cutoff_ry: 400
+  # Typical AIMD water timestep
+  timestep_fs: 0.5
+  # Tractability: educational production length (literature often longer)
+  equilibration_ps: 1.0
+  production_ps: 10.0
+  # TRAVIS default finite-field strength for polarizability
+  travis_field_au: 5.0e-4
+  # O–H stretch window for band-max metrics vs lab/guide
+  oh_stretch_lo_cm1: 2800.0
+  oh_stretch_hi_cm1: 3800.0
+  # Science Raman collect (frozen water envelope 20261118T035557Z)
+  # Stride 8 → 4 fs → Nyquist ~4169 cm⁻¹ covers O–H; stride >8 fails smoke.
+  raman_collect:
+    stride: 8
+    max_stride: 8
+    dt_fs: 4.0
+    frozen_run_id: "20261118T035557Z"
+
+paths:
+  lab_dir: data/lab/water-raman
+  theory_dir: data/theory
+  figures_dir: data/figures
+  aimd_dir: aimd

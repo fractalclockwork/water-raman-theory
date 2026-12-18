@@ -1,0 +1,281 @@
+ Container docker-aimd-cuda-run-772fc074ab17 Creating 
+ Container docker-aimd-cuda-run-772fc074ab17 Created 
+[1;30m[Renaming existing File travis.log to #3#travis.log ...[0;0;0m[1;30mOK.]
+[0;0;0m
+  ________                                 __
+ /        |                               /  |
+ ########/ ______    ______    __     __  ##/    _______
+    ## |  /      \  /      \  /  \   /  | /  |  /       |
+    ## | /######  | ######  | ##  \ /##/  ## | /#######/
+    ## | ## |  ##/  /    ## |  ##  /##/   ## | ##      \
+    ## | ## |      /####### |   ## ##/    ## |  ######  |
+    ## | ## |      ##    ## |    ###/     ## | /     ##/
+    ##/  ##/        #######/      #/      ##/  #######/
+
+    TRajectory Analyzer and VISualizer  -  Open-source free software under GNU GPL v3
+
+    Copyright (c) Martin Brehm      (2009-2021), University of Halle (Saale)
+                  Martin Thomas     (2012-2021)
+                  Sascha Gehrke     (2016-2021), University of Bonn
+                  Barbara Kirchner  (2009-2021), University of Bonn
+
+    http://www.travis-analyzer.de
+
+    Please cite: J. Chem. Phys. 2020, 152 (16), 164105.         (DOI 10.1063/5.0005078 )
+                 J. Chem. Inf. Model. 2011, 51 (8), 2007-2023.  (DOI 10.1021/ci200217w )
+
+    There is absolutely no warranty on any results obtained from TRAVIS.
+
+ #  Running on 14f30e1baea0 at Mon Nov 23 22:56:11 2026 (PID 9)
+ #  Running in /work/dft-spectrum/aimd/travis
+ #  Version: May 21 2021, built at Sep 15 2021, 23:00:11, compiler "11.2.0", GCC 11.2.0
+ #  Target platform: Linux, __cplusplus=201703L, Compile flags: NEW_CHARGEVAR DEBUG_ARRAYS 
+ #  Compiled with OpenMP, but USE_OMP not switched on in "config.h"!
+ #  Machine: x86_64, int=4b, long=8b, addr=8b, 0xA0B0C0D0=D0,C0,B0,A0.
+ #  Home: /root,  Executable: /usr/bin/travis
+ #  Input from pol_probe_answers.txt, Output is redirected
+
+    >>> Please use a color scheme with dark background or specify "-nocolor"! <<<
+
+    No configuration file found.
+    Writing default configuration to /root/.travis.conf ...
+
+    Opening position trajectory water32_prod-wannier_short.xyz ...
+
+    Trajectory contains approximately 100 frames (just a *guess* from the file size of 1427.03 KiB).
+
+    No element data found for atom "X".
+
+    224 atoms in the system: 64x H, 32x O, 128x X
+
+    System extent:  X = {   -490 ..   +485 pm }, dX = 974 pm
+      (in step 1)   Y = {   -492 ..   +490 pm }, dY = 982 pm
+                    Z = {   -486 ..   +490 pm }, dZ = 976 pm
+
+    Unrecognized atom types: X
+
+    Possibly, atom type "X" represents Wannier centers. If so, do not assign data to them.
+
+    Do you want to assign atom data to them (y/n)? [no] no
+
+    Do you want to hide atom type "X" (y/n)? [yes] yes
+
+    The "advanced mode" offers seldomly required features, including support for non-orthorhombic
+    simulation cells, NPT ensemble, non-periodic systems, user-definded virtual atoms, pseudomolecules, ...
+
+    Use the advanced mode until the analysis selection menu (y/n)? [no] no
+
+    A cell vector of 985.55 pm would result in a density of 1.0 g/cm^3.
+
+    Are the 3 cell vectors of the same size (yes/no)? [yes] yes
+    Enter length of cell vector in pm: 985.55
+
+    The box size is 985.55 x 985.55 x 985.55 pm.
+    The overall box density is 1.000014 g/cm^3.
+
+    Using the following element data:
+
+      Element | Ord. Number |  Mass / u | Cov. Radius / pm | VdW Radius / pm | Color
+    ----------|-------------|-----------|------------------|-----------------|----------
+      X       |           0 |   0.00000 |             0.00 |            0.00 | #00FFFF
+      H       |           1 |   1.00798 |            37.00 |          109.00 | #FFFFFF
+      O       |           8 |  15.99940 |            75.00 |          152.00 | #FF0000
+
+
+
+    Initialized spatial domain engine with 5 x 5 x 5 cells, min. diameter = 172 pm.
+
+    Molecule recognition [########################]
+
+    32 molecules found.
+
+    Sorting atom types...
+    Setting up bond lists...
+    Building atom codes...
+    Creating refined topological atom order...
+      [################################] Done.
+    Creating bond list...
+    Creating angle list...
+    Grouping together equivalent molecules...
+    Found 1 unique molecule types.
+    Sorting molecule types by molecular mass...
+    Found 0 rings.
+    Molecule recognition finished.
+
+Output of bond matrices:
+
+*** Molecule 1: H2O; Representant 1; Distances in pm ***
+
+    H1  H2  O1 
+H1  ***  -   98 
+H2   -  *** 101 
+O1   98 101 *** 
+
+    Atoms H1, H2 are equivalent.
+
+
+*** The following 1 kind of molecules has been recognized:
+    (ordered by molecular mass)
+
+  - Molecule 1:  H2O (32 pieces, 18.02 g/mol)
+      (2 noneq. atoms, 1 noneq. bond, 1 noneq. angle)
+      Concentration:  55.508959 mol/liter
+
+
+    If you switch on "USE_OPENBABEL" in config.h, TRAVIS can print SMILES strings of your molecules.
+
+    You can create images of the structural formulas with the atom labels for easier
+    identification of the atoms (requires installed GraphViz package - see www.graphviz.org).
+
+    Create images of the structural formulas (y/n)? [no] no
+
+    Accept these molecules (y) or change something (n)? [yes] yes
+
+    Uniting molecules which have been broken by wrapping...
+      - Molecule H2O[3] united, 1 bonds unwrapped.
+      - Molecule H2O[6] united, 2 bonds unwrapped.
+      - Molecule H2O[9] united, 1 bonds unwrapped.
+      - Molecule H2O[11] united, 1 bonds unwrapped.
+      - Molecule H2O[16] united, 1 bonds unwrapped.
+      - Molecule H2O[22] united, 1 bonds unwrapped.
+      - Molecule H2O[25] united, 2 bonds unwrapped.
+
+    Determining maximum molecular diameters...
+
+    Found the following maximal molecular diameters:
+
+      (*) Molecule 1 (H2O):    169.35 pm
+
+
+    The atoms are currently ordered by topological priority.
+
+    Defining virtual atom #1 as molecular Center of Geometry:
+      - H2O...
+
+    Defining virtual atom #2 as molecular Center of Mass:
+      - H2O...
+
+    Defining molecular dipole vectors:
+
+      The last virtual atom of each molecule is defined as the tip of the dipole vector
+      starting in center of mass (#2). 1 Debye corresponds to 100 pm of vector length.
+      Only useful if dipole/charge data is provided. Otherwise vector has always length of zero.
+
+      - Dipole vector #2 --> #3 in H2O ...
+
+>>> 3 virtual atoms have been defined: >>>
+
+    #1 in H2O: Center of Geometry.
+    #2 in H2O: Center of Mass.
+
+    #3 in H2O - tip of molecular dipole vector starting in #2.
+
+<<< End of virtual atoms <<<
+
+
+>>> List of functions <<<
+
+ *** Static (time independent) Functions
+ cdf      - Combined Distribution Function
+ rdf      - Radial Distribution Function
+ adf      - Angular Distribution Function
+ ddf      - Dihedral Distribution Function
+ pldf     - Point-Plane Distance Distribution
+ lidf     - Point-Line Distance Distribution
+ plproj   - Plane Projection Distribution
+ dprof    - Fixed Plane Density Profile
+ fpp      - Fixed Plane Projection
+ dens     - Density Distribution Function
+ sdf      - Spatial Distribution Function
+ psdf     - Pseudo SDF (only 2 ref. atoms)
+ dip      - Dipole Distribution Function
+ cond     - Evaluate Structural Condition
+ sfac     - Compute Structure Factor
+ agtopo   - Aggregation Topology Analysis
+ cmat     - Contact Matrix / Connection Matrix
+ geodens  - Particle Density inside Geometric Object
+
+ *** Dynamic (time dependent) Functions
+ vdf      - Velocity Distribution Function
+ fdf      - Force Distribution Function
+ msd      - Mean Square Displacement / Diffusion Coefficients
+ acf      - Velocity Autocorrelation Functions
+ rdyn     - Vector Reorientation Dynamics
+ vhcf     - Van Hove Correlation Function
+ aggr     - Aggregation Functions (DACF, DLDF, DDisp)
+ hbond    - Hydrogen Bond Dynamics
+ ionpair  - Diffusion Corrected Ion Pair Dynamics
+ tddf     - Time Dependent Distribution Functions
+
+ *** Spectroscopic Functions
+ spec     - New Spectroscopy Module (IR, Raman, VCD, ROA)
+ power    - Calculate Power Spectrum
+ nc       - Normal Coordinate Analysis
+ ir       - (old) Calculate IR Spectrum
+ raman    - (old) Calculate Raman Spectrum
+ vcd      - (old) Calculate VCD Spectrum
+ drst     - Save Dipole Restart File
+ mrst     - Save Magnetic Moment Restart File
+ pol      - Set up Polarizability Calculation
+
+ *** Miscellaneous Functions
+ env      - Save Trajectory of RM Environment / TDO Plot
+ proc     - Save Processed Trajectory
+ cut      - Cut Clusters
+ reg      - Region-specific Analysis
+ chi      - Chirality Analysis
+ eck      - Transform to Eckart Frame
+ swan     - Sort Wannier Centers
+ voro     - Basic Voronoi Analysis
+ vori     - Voronoi Integration Functions
+ vorochg  - Voronoi Charge Optimization
+ doma     - Domain Analysis
+ order    - Order Parameters
+ hole     - Hole Theory based Analysis
+
+   (You may specify multiple analyses at once, but
+    the safe way is to perform only one kind of analysis at a time.)
+
+    Which functions to compute (comma separated)? pol
+
+ pol     - Set up Polarizability Calculation
+
+    The advanced mode includes some options which are quite powerful,
+    yet possibly weird or seldomly required.
+
+    Use the advanced mode for the main part (y/n)? [no] no
+
+    Enter the physical time distance between successive trajectory frames in fs: [0.5] 2.5
+
+    Enter a name for the directory to collect the data: [polarizability] 
+End of input file reached. Switching to keyboard input.
+
+    Do you want to write an input file for this session (y/n)? [yes] 
+Error while reading input from stdin (probably end of input file reached).
+
+Your redirected input file seems to have not enough lines.
+The Operating System does not allow console applications with redirected input
+to access the keyboard, so you cannot enter the missing lines per hand.
+
+TRAVIS has to stop here. I'm sorry. Use the -i flag instead for reading input files.
+
+EXIT:0
+57:    Do you want to assign atom data to them (y/n)? [no] no
+59:    Do you want to hide atom type "X" (y/n)? [yes] yes
+61:    The "advanced mode" offers seldomly required features, including support for non-orthorhombic
+64:    Use the advanced mode until the analysis selection menu (y/n)? [no] no
+69:    Enter length of cell vector in pm: 985.55
+128:    Create images of the structural formulas (y/n)? [no] no
+209: spec     - New Spectroscopy Module (IR, Raman, VCD, ROA)
+213: raman    - (old) Calculate Raman Spectrum
+237:    Which functions to compute (comma separated)? pol
+241:    The advanced mode includes some options which are quite powerful,
+244:    Use the advanced mode for the main part (y/n)? [no] no
+246:    Enter the physical time distance between successive trajectory frames in fs: [0.5] 2.5
+248:    Enter a name for the directory to collect the data: [polarizability] 
+249:End of input file reached. Switching to keyboard input.
+251:    Do you want to write an input file for this session (y/n)? [yes] 
+252:Error while reading input from stdin (probably end of input file reached).
+254:Your redirected input file seems to have not enough lines.
+255:The Operating System does not allow console applications with redirected input
+258:TRAVIS has to stop here. I'm sorry. Use the -i flag instead for reading input files.

@@ -1,0 +1,8 @@
+#!/usr/bin/env expect
+set timeout 7200
+log_user 1
+spawn travis -nocolor -p water32_prod-wannier_short.xyz -i pass_a_answers.txt
+expect {
+  eof { puts "EOF"; exit 0 }
+  timeout { puts "TIMEOUT"; exit 2 }
+}
