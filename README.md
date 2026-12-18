@@ -12,9 +12,8 @@ Open-source workflow comparing **water Raman** theory to the published
 (`docs/THEORY.md`, `docs/AIMD_LIQUID_RAMAN.md`). No empirical frequency scale or
 liquid shift is applied.
 
-Related: pedagogical CNDO/2 IR harmonics live in
-[`../cndo-vibrational-analysis`](../cndo-vibrational-analysis) (separate repo;
-not part of this Raman match).
+Related: pedagogical CNDO/2 IR harmonics live in a separate
+`cndo-vibrational-analysis` repo (not yet published; not part of this Raman match).
 
 ## Setup
 
@@ -93,3 +92,7 @@ uv run pytest -q
 - [`docs/writeup/`](docs/writeup/) — manuscript draft
 
 Lab: [fractalclockwork/spectrometer-lab](https://github.com/fractalclockwork/spectrometer-lab).
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).

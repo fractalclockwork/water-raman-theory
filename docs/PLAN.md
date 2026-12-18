@@ -10,7 +10,7 @@
   + Raman activities → Stokes map to Em nm.
 - **Liquid arm:** CP2K AIMD + TRAVIS polarizability autocorrelation (32 H₂O) →
   Stokes Em spectrum → three-way compare vs monomer and lab.
-- **CNDO:** moved to sibling [`../cndo-vibrational-analysis`](../cndo-vibrational-analysis);
+- **CNDO:** moved to separate `cndo-vibrational-analysis` repo (not yet published);
   IR pedagogical baseline only — not part of this Raman match.
 
 ## Directory layout
