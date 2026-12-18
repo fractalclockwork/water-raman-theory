@@ -3,9 +3,9 @@
 ## Gas-phase monomer vs liquid water
 
 The laboratory feature is the **liquid** O–H stretch Raman band: broad, red-shifted
-by hydrogen bonding, and centered near ~3400 cm⁻¹ (Em ~397 nm at Ex 350 nm). The
+by hydrogen bonding, and centered near ≈3400 cm⁻¹ (Em ≈397 nm at Ex 350 nm). The
 DFT calculation is a **gas-phase harmonic monomer**. Unscaled B3LYP/def2-SVP
-stretches near 3790–3890 cm⁻¹ therefore map to Em ~403–405 nm and disagree with
+stretches near 3790–3890 cm⁻¹ therefore map to Em ≈403–405 nm and disagree with
 the liquid peak by several nm / hundreds of cm⁻¹.
 
 That offset is a physical statement, not a failed fit. The **liquid** model is
@@ -13,7 +13,7 @@ CP2K AIMD + TRAVIS (polarizability autocorrelation), compared side-by-side with
 the monomer and the lab (`docs/AIMD_LIQUID_RAMAN.md`). Run `20261118T035557Z`
 (stride-8 collect) places the AIMD O–H band max at **396.05 nm** versus lab
 **395.20 nm** (\|Δ\| **0.85 nm**), while the monomer remains at **403.55 nm**
-(\|Δ\| **8.35 nm**) — the measured gas–liquid gap is ~7.5 nm / ~469 cm⁻¹.
+(\|Δ\| **8.35 nm**) — the measured gas–liquid gap is ≈7.5 nm / ≈469 cm⁻¹.
 Closing the monomer–lab gap uses that AIMD path—not an ad hoc scale factor on
 gas-phase frequencies.
 
@@ -28,15 +28,15 @@ before it enters the pipeline (`docs/THEORY.md`).
 ## Instrument and fixture limits
 
 Spectrometer-lab’s DIY holder (Gate D still open) yields technical peaks at
-**395.2 ± 1.1 nm** (n = 5) with absolute-peak SNR ~117 ± 29 — about 4× below the
+**395.2 ± 1.1 nm** (n = 5) with absolute-peak SNR ≈117 ± 29 — about 4× below the
 factory water-Raman `500:1` claim. Reseat intensity is unstable; calibration
-set SNR averages ~123. Peak **wavelength** is the robust comparison quantity;
+set SNR averages ≈123. Peak **wavelength** is the robust comparison quantity;
 intensity and SNR are not used as theory targets.
 
 ## Related work
 
 Pedagogical CNDO/2 IR harmonics live in sibling
-[`../../../cndo-vibrational-analysis`](../../../cndo-vibrational-analysis)
+`cndo-vibrational-analysis` (not yet published)
 (separate repo; not part of this Raman match).
 
 ## Conclusions
@@ -48,7 +48,7 @@ Pedagogical CNDO/2 IR harmonics live in sibling
    hydrogen bonding — that offset is reported, not fitted away.
 3. CP2K AIMD + TRAVIS (stride-8 collect, run `20261118T035557Z`) places the
    liquid O–H max at **396.05 nm** (\|Δ\| vs lab **0.85 nm**; vs guide **0.95 nm**)
-   with no empirical frequency scale; clean e2e wall ~6 days on this GPU host.
+   with no empirical frequency scale; clean e2e wall ≈6 days on this GPU host.
 4. Closing the monomer–lab gap uses the liquid AIMD path, not an ad hoc scale
    factor on gas-phase frequencies (`docs/THEORY.md`).
 
@@ -92,7 +92,7 @@ Fuller advisor narrative: [`docs/advisor-report.md`](../advisor-report.md).
 3. [`docs/AIMD_LIQUID_RAMAN.md`](../AIMD_LIQUID_RAMAN.md) — liquid AIMD parameter lock.
 4. [`docs/runs/20261118T035557Z_water32_aimd.md`](../runs/20261118T035557Z_water32_aimd.md) — AIMD run report.
 5. `data/theory/comparison_liquid.json` — three-way metrics for run `20261118T035557Z`.
-6. Sibling `../cndo-vibrational-analysis` — pedagogical CNDO/2 IR (not this Raman match).
+6. Separate repo `cndo-vibrational-analysis` (not yet published) — pedagogical CNDO/2 IR (not this Raman match).
 7. Brehm & Thomas — *Computing Bulk Phase Vibrational Spectra with CP2K and TRAVIS*.
 8. Weigend & Ahlrichs, *Phys. Chem. Chem. Phys.* **7**, 3297 (2005) — def2 basis sets.
 9. Scott & Radom, *J. Phys. Chem.* **100**, 16502 (1996) — DFT scale factors (**not** applied here).

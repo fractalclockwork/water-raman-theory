@@ -13,7 +13,7 @@ cuvette fixture) as documented in spectrometer-lab series `20261103-1629`
 | Emission window | 380–420 nm |
 | Slits | 10 nm |
 | Step / speed | 2.0 nm / 120 nm/min |
-| Guide peak | 397 nm (~3400 cm⁻¹ guide; Stokes map of Em 397 nm = 3382.5 cm⁻¹) |
+| Guide peak | 397 nm (≈3400 cm⁻¹ guide; Stokes map of Em 397 nm = 3382.5 cm⁻¹) |
 | Sample | Distilled water, UV quartz cuvette |
 
 Blank-corrected technical replicates (n = 5) are averaged for comparison. Peak
@@ -40,21 +40,19 @@ raw harmonic gas-phase result is transparent against the liquid lab band.
 
 Static dipole polarizabilities are evaluated by finite-field differentiation of
 the dipole moment. Cartesian normal modes from the harmonic analysis are used to
-displace the nuclei (±0.01 a₀); polarizability derivatives \(\mathrm{d}\boldsymbol\alpha/\mathrm{d}Q\)
-yield Placzek Raman activities \(45\bar\alpha'^2 + 7\gamma'^2\). Relative
+displace the nuclei (±0.01 a₀); polarizability derivatives $\mathrm{d}\boldsymbol\alpha/\mathrm{d}Q$
+yield Placzek Raman activities $45\bar\alpha'^2 + 7\gamma'^2$. Relative
 activities weight the stick / broadened Stokes spectrum; absolute lab counts are
 not modeled.
 
 ## Stokes map to emission wavelength
 
-With excitation wavelength \(\lambda_\mathrm{ex}\) in nm and Stokes shift
-\(\Delta\tilde\nu\) in cm⁻¹,
+With excitation wavelength $\lambda_\mathrm{ex}$ in nm and Stokes shift
+$\Delta\tilde\nu$ in cm⁻¹,
 
-\[
-\frac{1}{\lambda_\mathrm{em}}
-  = \frac{1}{\lambda_\mathrm{ex}}
-  - \frac{\Delta\tilde\nu}{10^{7}}.
-\]
+```math
+\frac{1}{\lambda_\mathrm{em}} = \frac{1}{\lambda_\mathrm{ex}} - \frac{\Delta\tilde\nu}{10^{7}}.
+```
 
 At Ex 350 nm, a 3400 cm⁻¹ shift maps to Em ≈ 397.3 nm. Theory sticks are
 Gaussian-broadened (FWHM 10 nm, matching the lab Em slit) on a 380–420 nm grid
@@ -70,7 +68,7 @@ Stokes-mapped with the same Ex 350 nm conversion; no empirical frequency scale.
 Three-way comparison: monomer vs AIMD vs lab (`scripts/compare_monomer_aimd_lab.py`).
 
 **Nyquist / sampling.** Polarizability frames must resolve the O–H stretch window
-(~2800–3800 cm⁻¹). Science collect for run `20261118T035557Z` uses **stride 8**
+(≈2800–3800 cm⁻¹). Science collect for run `20261118T035557Z` uses **stride 8**
 (4 fs → Nyquist ≈ 4169 cm⁻¹; `oh_window_hit: true`). An earlier stride-20
 (10 fs) collect undersampled that window and is archived — do not cite. Run note:
 [`docs/runs/20261118T035557Z_water32_aimd.md`](../runs/20261118T035557Z_water32_aimd.md).

@@ -21,20 +21,20 @@ corrections.
 
 ## Stokes wavelength conversion
 
-For Raman scattering with excitation wavelength \(\lambda_\mathrm{ex}\) (nm) and
-vibrational shift \(\Delta\tilde\nu\) (cm⁻¹), the Stokes emission wavelength is
+For Raman scattering with excitation wavelength $\lambda_\mathrm{ex}$ (nm) and
+vibrational shift $\Delta\tilde\nu$ (cm⁻¹), the Stokes emission wavelength is
 
-\[
+```math
 \frac{1}{\lambda_\mathrm{em}} = \frac{1}{\lambda_\mathrm{ex}} - \frac{\Delta\tilde\nu}{10^{7}}
-\]
+```
 
-with \(\lambda\) in nm. Example: Ex `350 nm` + `3400 cm⁻¹` → Em ≈ `397.3 nm`.
+with $\lambda$ in nm. Example: Ex `350 nm` + `3400 cm⁻¹` → Em ≈ `397.3 nm`.
 
 Inverse (observed Em → Stokes shift):
 
-\[
+```math
 \Delta\tilde\nu = 10^{7}\left(\frac{1}{\lambda_\mathrm{ex}} - \frac{1}{\lambda_\mathrm{em}}\right)
-\]
+```
 
 **Justification:** optical definition of the Stokes shift; Ex `350 nm` and guide
 Em `397 nm` (~`3400 cm⁻¹` O–H) match the PerkinElmer LS 55 water-Raman check and

@@ -5,8 +5,8 @@ TRAVIS spectroscopy is interactive. Prefer answer files (`-i`) over expect.
 ## Prerequisites (after AIMD prod)
 
 - Per-step Wannier dumps: `aimd/cp2k/water32_prod-HOMO_centers_s1-1_*.xyz`
-- Concatenate. Prefer **stride 8** (4 fs → Nyquist ~4169 cm⁻¹, covers O–H).
-  Stride 20 (10 fs) is archived educational-only (Nyquist ~1668 cm⁻¹).
+- Concatenate. Prefer **stride 8** (4 fs → Nyquist ≈4169 cm⁻¹, covers O–H).
+  Stride 20 (10 fs) is archived educational-only (Nyquist ≈1668 cm⁻¹).
 
 ```bash
 python3 scripts/concat_cp2k_wannier_xyz.py --stride 8 \
@@ -55,10 +55,10 @@ Or: `./scripts/run_travis_raman_finish.sh` after `xp` completes (chained from
 `scripts/run_field_xp_phase.sh`). Docker if host has no `travis`.
 
 **Nyquist:** stride **8** / 4 fs → ~**4169 cm⁻¹** (O–H window covered). Stride 20 /
-10 fs → ~1668 cm⁻¹ only (archived).
+10 fs → ≈1668 cm⁻¹ only (archived).
 
-**ACF depth:** must be **≤ evaluated timesteps**. Stride-8 (~2499 usable) →
-**2048**; stride-20 (~999) → **512**.
+**ACF depth:** must be **≤ evaluated timesteps**. Stride-8 (≈2499 usable) →
+**2048**; stride-20 (≈999) → **512**.
 
 ## Stokes / compare
 

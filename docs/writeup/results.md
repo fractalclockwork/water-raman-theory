@@ -8,14 +8,14 @@ Frequencies are **raw** B3LYP/def2-SVP harmonics (no empirical scale or liquid s
 
 ## Harmonic frequencies (B3LYP/def2-SVP)
 
-| Mode | \(\tilde\nu\) / cm⁻¹ | Rel. Raman activity | Stokes Em @ Ex 350 nm |
+| Mode | ν̃ / cm⁻¹ | Rel. Raman activity | Stokes Em @ Ex 350 nm |
 |------|---------------------:|--------------------:|----------------------:|
 | Bend | 1638.7 | 0.09 | 371.3 nm (outside lab window) |
 | Sym. stretch | 3791.5 | 1.00 | 403.6 nm |
 | Asym. stretch | 3886.6 | 0.49 | 405.1 nm |
 
 No imaginary frequencies after optimization. Both stretches fall in the expected
-gas-phase harmonic O–H region (~3000–4000 cm⁻¹).
+gas-phase harmonic O–H region (≈3000–4000 cm⁻¹).
 
 ## Lab series `20261103-1629`
 
@@ -24,18 +24,18 @@ spectrometer-lab baseline):
 
 | Set | n | Peak (nm) | Δ from 397 (nm) | Absolute-peak SNR |
 |-----|--:|----------:|----------------:|------------------:|
-| Sanity | 1 | 394.0 | -3.0 | ~104 |
-| Technical | 5 | 395.2 ± 1.1 | -1.8 ± 1.1 | ~117 ± 29 |
-| Reseat | 5 | 394.0 ± 3.7 | -3.0 ± 3.7 | ~129 ± 22 |
-| Calibration (tech + reseat) | 10 | 394.6 ± 2.7 | -2.4 ± 2.7 | ~123 ± 25 |
+| Sanity | 1 | 394.0 | -3.0 | ≈104 |
+| Technical | 5 | 395.2 ± 1.1 | -1.8 ± 1.1 | ≈117 ± 29 |
+| Reseat | 5 | 394.0 ± 3.7 | -3.0 ± 3.7 | ≈129 ± 22 |
+| Calibration (tech + reseat) | 10 | 394.6 ± 2.7 | -2.4 ± 2.7 | ≈123 ± 25 |
 
 | Quantity | Value | Source |
 |----------|------:|--------|
 | Technical peak mean | 395.2 nm | This experiment (spectrometer-lab) |
 | Stokes shift (from Ex 350 nm) | 3267.8 cm⁻¹ | Stokes map from lab peak |
-| Guide | 397 nm | LS 55 / spectrometer-lab (~3400 cm⁻¹ guide; exact Stokes map of Em 397 nm is **3382.5 cm⁻¹**) |
+| Guide | 397 nm | LS 55 / spectrometer-lab (≈3400 cm⁻¹ guide; exact Stokes map of Em 397 nm is **3382.5 cm⁻¹**) |
 
-Absolute-peak SNR (~123) is ~4× below the factory water-Raman 500:1 claim —
+Absolute-peak SNR (≈123) is ≈4× below the factory water-Raman 500:1 claim —
 expected for the DIY fixture. Reseat intensity is unstable; wavelength on good
 seats is the comparison quantity.
 
@@ -100,19 +100,19 @@ cite). **Stride-8 (4 fs, Nyquist 4168.5 cm⁻¹)** is the science collect.
 
 | Phase | Wall time | State |
 |-------|----------:|--------|
-| GROMACS 1 ns NVT | ~35 s | Done |
-| CP2K eq (2000 steps / 1 ps) | ~12.8 h | Done |
-| CP2K prod (20000 steps / 10 ps + Wannier) | ~120.4 h | Done |
+| GROMACS 1 ns NVT | ≈35 s | Done |
+| CP2K eq (2000 steps / 1 ps) | ≈12.8 h | Done |
+| CP2K prod (20000 steps / 10 ps + Wannier) | ≈120.4 h | Done |
 | TRAVIS `pol` stride 8 (2501 frames) | minutes | Done |
-| CP2K field `xp` REFTRAJ (stride 8) | ~10.9 h | Done |
+| CP2K field `xp` REFTRAJ (stride 8) | ≈10.9 h | Done |
 | TRAVIS Raman → Stokes/compare | minutes | Done |
-| **Clean e2e AIMD envelope** | **~145 h ≈ 6 days** | **Done** |
+| **Clean e2e AIMD envelope** | **≈145 h ≈ 6 days** | **Done** |
 
 ## Model ranking
 
 | Criterion | Winner | Why |
 |-----------|--------|-----|
-| Fastest Raman path | PySCF monomer | Minutes on a laptop; AIMD ~6 days on this GPU host |
+| Fastest Raman path | PySCF monomer | Minutes on a laptop; AIMD ≈6 days on this GPU host |
 | Most accurate vs lab Raman Em | AIMD (CP2K+TRAVIS) | \|Δ\| **0.85 nm** vs monomer **8.35 nm** |
 | Best cheap gas-phase Raman | PySCF B3LYP/def2-SVP | Correct Raman observable; expected gas–liquid offset |
 

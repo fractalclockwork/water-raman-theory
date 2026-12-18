@@ -4,7 +4,7 @@
 |-------|-------|
 | **Status** | **Frozen** |
 | Run id | `20261118T035557Z` |
-| Science collect | stride **8** / 4 fs (Nyquist ~4169 cm⁻¹) |
+| Science collect | stride **8** / 4 fs (Nyquist ≈4169 cm⁻¹) |
 | AIMD O–H max | **396.05 nm** (\|Δ\| vs lab **0.85 nm**) |
 | Do not cite | `aimd/travis/archive_s20_*` (undersampled) |
 

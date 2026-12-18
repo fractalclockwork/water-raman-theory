@@ -6,8 +6,8 @@ install of GROMACS/CP2K/TRAVIS is required.
 ## Prerequisites
 
 - Docker 24+ (Compose v2)
-- ~8–16 GB RAM recommended for 32-water CP2K; more cores help via `OMP_NUM_THREADS`
-- Disk: base CP2K image plus layers is several GB; allow ~10 GB free for build + cache
+- ≈8–16 GB RAM recommended for 32-water CP2K; more cores help via `OMP_NUM_THREADS`
+- Disk: base CP2K image plus layers is several GB; allow ≈10 GB free for build + cache
 
 **v1 is CPU only** (OpenMP + MPI). CUDA tags are out of scope for this image.
 
@@ -51,7 +51,7 @@ OMP_NUM_THREADS=8 docker compose -f docker/docker-compose.yml run --rm aimd \
 
 | Mode | Behavior |
 |------|----------|
-| `smoke` | TRAVIS/Nyquist preflight → short GROMACS NVT (~20 ps) → short CP2K eq (~50 steps) → fixture TRAVIS CSV → Stokes → three-way compare |
+| `smoke` | TRAVIS/Nyquist preflight → short GROMACS NVT (≈20 ps) → short CP2K eq (≈50 steps) → fixture TRAVIS CSV → Stokes → three-way compare |
 | `full` | GROMACS → CP2K eq → CP2K 10 ps prod → TRAVIS Raman (see below) → Stokes/compare |
 | `shell` / default `bash` | Interactive container with toolchain on `PATH` |
 

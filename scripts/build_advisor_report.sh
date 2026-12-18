@@ -10,5 +10,6 @@ pandoc docs/advisor-report.md -o docs/advisor-report.pdf \
   -V mainfont="Noto Serif" \
   -V documentclass=article \
   -H docs/advisor-report/pandoc-header.tex \
+  --lua-filter=docs/advisor-report/gfm.lua \
   --resource-path=.:docs:docs/advisor-report/figures:data/figures
 echo "Wrote docs/advisor-report.pdf"

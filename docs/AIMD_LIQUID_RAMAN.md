@@ -3,7 +3,7 @@
 ## Purpose
 
 The lab measures **liquid** distilled-water Raman (series `20261103-1629`, Ex 350 nm,
-guide ~397 nm ≈ 3400 cm⁻¹). A gas-phase harmonic monomer cannot model the H-bond
+guide ≈397 nm ≈ 3400 cm⁻¹). A gas-phase harmonic monomer cannot model the H-bond
 network that shapes that band. This document defines the **open-source AIMD**
 path used as the liquid model, and how it is compared to the educational PySCF
 monomer baseline and to the lab.
@@ -32,15 +32,15 @@ Stack is fully open source: GROMACS, CP2K (GPL), TRAVIS (GPL), this Python packa
 |-----------|-------|----------------|
 | N(H₂O) | 32 | Standard TRAVIS/CP2K teaching box size |
 | T | 300 K | Ambient liquid water |
-| Density | ~1.0 g cm⁻³ | Liquid water |
+| Density | ≈1.0 g cm⁻³ | Liquid water |
 | FF model | SPC/E | Open, common rigid water for pre-eq |
-| FF length | ≥1 ns NVT after EM (fixed L at ~1 g cm⁻³) | Structure equilibration; NPT skipped for N=32 (L≈0.99 nm vs cutoff) |
+| FF length | ≥1 ns NVT after EM (fixed L at ≈1 g cm⁻³) | Structure equilibration; NPT skipped for N=32 (L≈0.99 nm vs cutoff) |
 | AIMD functional | BLYP-D3 | Common CP2K water / TRAVIS practice |
 | Basis / cutoff | DZVP-MOLOPT-SR-GTH, 400 Ry | CP2K MOLOPT short-range; tutorial-scale |
 | Timestep | 0.5 fs | Typical AIMD water |
 | Production | 10 ps after short AIMD equilibration | **Tractability choice**; published spectra often use longer runs — report this limit |
 | TRAVIS field | 5.0×10⁻⁴ a.u. | TRAVIS default / tutorial recommendation |
-| Raman window | focus O–H stretch ~2800–3800 cm⁻¹ for lab compare | Matches liquid band vs LS 55 guide |
+| Raman window | focus O–H stretch ≈2800–3800 cm⁻¹ for lab compare | Matches liquid band vs LS 55 guide |
 
 ## Parallelism / GPU
 
