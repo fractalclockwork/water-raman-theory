@@ -1,0 +1,49 @@
+{
+  "excitation_nm": 350.0,
+  "slit_nm": 10.0,
+  "lab": {
+    "n_technical": 5,
+    "peak_nm_mean": 395.2,
+    "peak_nm_sd": 1.0954451150103321,
+    "peak_nm_list": [
+      396.0,
+      394.0,
+      394.0,
+      396.0,
+      396.0
+    ],
+    "peak_cm1": 3267.7848467322146,
+    "peak_sd_cm1": 70.13908371231241,
+    "fwhm_nm": 14.14452553446489,
+    "sampling_step_nm": 2.0
+  },
+  "monomer": {
+    "stretch_cm1": 3791.4950106887413,
+    "stretch_em_nm": 403.5523329991301,
+    "frequencies_cm1": [
+      1638.6859337899687,
+      3791.4950106887413,
+      3886.620542778276
+    ],
+    "gas_exp_nu1_cm1": 3657.0,
+    "harmonic_minus_gas_exp_cm1": 134.49501068874133,
+    "gas_exp_minus_lab_cm1": 389.21515326778535
+  },
+  "aimd": {
+    "raw_band_max_cm1": 3322.1,
+    "raw_band_max_em_nm": 396.050135420857,
+    "laser350_band_max_cm1": 3322.1,
+    "laser350_band_max_em_nm": 396.050135420857,
+    "centroid_cm1": 3334.523146683102,
+    "centroid_em_nm": 396.2450954939479,
+    "slit_convolved_peak_em_nm": 396.400000000006,
+    "slit_convolved_peak_cm1": 3344.3851809143202,
+    "slit_convolved_fwhm_nm": 12.554168652698763,
+    "nyquist_cm1": 4168.53,
+    "delta_lab_raw_band_max_em_nm": 0.8501354208569865,
+    "delta_lab_laser350_band_max_em_nm": 0.8501354208569865,
+    "delta_lab_centroid_em_nm": 1.0450954939478834,
+    "delta_lab_slit_convolved_peak_em_nm": 1.200000000006014
+  },
+  "note": "Robustness of AIMD O-H peak to peak definition; no frequency scaling."
+}

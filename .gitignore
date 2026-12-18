@@ -51,3 +51,12 @@ data/runs/*/prod.out
 # Runtime state
 *.pid
 .cursor/
+
+# LaTeX build products (docs/paper/main.pdf is tracked)
+docs/paper/*.aux
+docs/paper/*.bbl
+docs/paper/*.blg
+docs/paper/*.fdb_latexmk
+docs/paper/*.fls
+docs/paper/*.log
+docs/paper/*.out

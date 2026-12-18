@@ -1,0 +1,295 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\wn}{\ensuremath{\mathrm{cm}^{-1}}}
+\newcommand{\water}{H$_2$O}
+
+\title{The liquid water Raman band from first principles,\\checked against a home-built cuvette measurement}
+\author{Brent A. Thorne}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The Raman band of liquid water near 3{,}400~\wn{} is a routine check on
+fluorescence spectrometers and a direct probe of the hydrogen-bond network.
+Predicting where that band sits is harder than computing a single molecule,
+because its position is set by the liquid structure, which an isolated-molecule
+calculation does not contain. Here we compare two open-source theory paths with
+a distilled-water measurement taken on a PerkinElmer LS~55 at 350~nm excitation
+in a home-built cuvette fixture: a harmonic calculation on one gas-phase water
+molecule (B3LYP/def2-SVP), and ab initio molecular dynamics of 32 water
+molecules (BLYP-D3) with Raman spectra from the polarizability autocorrelation.
+Neither path uses an empirical frequency scale. The measured band peaks at
+$395.2 \pm 1.1$~nm ($3{,}268 \pm 70$~\wn). The liquid simulation peaks at
+396.05~nm, within one standard deviation of the measurement; the single
+molecule peaks 8.4~nm (524~\wn) away. The workflow runs on one GPU workstation
+in about six days, checks its sampling before the long run starts, and is
+written to be reused for other small-molecule liquids.
+\end{abstract}
+
+\section{Introduction}
+
+Raman scattering from water is the standard sensitivity test for fluorescence
+spectrometers: excite at 350~nm and the O--H stretch appears as a broad hump
+near 397~nm. The same band is also one of the most studied spectroscopic
+signatures of hydrogen bonding. Its position and width come from the liquid,
+not the molecule: each O--H oscillator is weakened and detuned by its
+hydrogen-bond partners, and the network rearranges on picosecond timescales.
+
+That makes the band a useful test for theory, and a demanding one. The cheapest
+calculation, harmonic frequencies of one water molecule, is fast and
+reproducible but describes a gas, not a liquid. Capturing the liquid requires
+simulating many molecules with forces from electronic structure, then computing
+how the polarizability fluctuates in time. That path costs days of computing
+and has its own failure modes, such as a trajectory sampled too coarsely to
+contain the O--H stretch at all.
+
+Open-source tools now make the liquid path practical on a single workstation.
+CP2K computes the forces and Wannier centers \citep{cp2k2020}, and TRAVIS turns
+them into Raman spectra from the polarizability autocorrelation
+\citep{thomas2013,brehm2020}. Here we report both calculations, side by side,
+against our own measurement: a distilled-water Raman series on a PerkinElmer
+LS~55 at 350~nm excitation, recorded in a home-built cuvette fixture
+\citep{spectrometerlab}. We apply no empirical frequency scale or liquid shift
+to either calculation, so every gap between theory and measurement is reported
+as computed. All code, inputs, and processed outputs are public
+\citep{waterramantheory}.
+
+\section{Results}
+
+We compare three spectra on the same emission-wavelength axis
+(Figure~\ref{fig:spectra-three-arms}): (a) the measured band, (b) the
+gas-phase monomer, and (c) the liquid simulation. Table~\ref{tab:peaks}
+collects the peak positions.
+
+\paragraph{Measured band.} Five technical replicates, blank-corrected and with
+a linear continuum removed, give a band maximum at $395.2 \pm 1.1$~nm
+(Figure~\ref{fig:spectra-three-arms}a). At 350~nm excitation this is a Raman
+shift of $3{,}268 \pm 70$~\wn. The instrument guide value is 397~nm. The
+scatter between replicates is set by the 2~nm sampling step: individual
+maxima fall at either 394 or 396~nm. The band is 14.1~nm wide at half
+maximum, which includes the 10~nm emission slit.
+
+\paragraph{Gas-phase monomer.} The harmonic calculation gives a bend at
+1{,}639~\wn{} (outside the measured window) and two stretches, symmetric at
+3{,}791~\wn{} and antisymmetric at 3{,}887~\wn{}. The symmetric stretch carries
+the larger Raman activity and maps to 403.55~nm
+(Figure~\ref{fig:spectra-three-arms}b), 8.4~nm from the measurement. The
+direction and size of this gap are expected: the calculation contains no
+hydrogen bonds and no anharmonicity.
+
+\paragraph{Liquid simulation.} The polarizability-autocorrelation spectrum
+from the 10~ps trajectory has its O--H maximum at 3{,}322~\wn{}, or 396.05~nm
+(Figure~\ref{fig:spectra-three-arms}c). That is 0.85~nm from the measured
+mean, inside the replicate scatter and below the 2~nm sampling step. Changing
+how the peak is defined moves it by at most 0.35~nm
+(Table~\ref{tab:peaks}; see Materials and methods).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.74\linewidth]{spectra-three-arms.pdf}
+  \caption{Water O--H stretch Raman band at 350~nm excitation: measurement and
+  two calculations on a common emission axis (bottom) and Raman-shift axis
+  (top). Each trace is normalized to its maximum in 380--420~nm. The dashed line
+  marks the measured mean peak (395.2~nm). (a) Mean of five technical
+  replicates, blank-corrected with a linear continuum removed. Points are the
+  instrument's 2~nm emission steps; the shaded band is $\pm1$~s.d.\ of the
+  replicate peak positions. (b) Harmonic B3LYP/def2-SVP Raman activities for
+  one gas-phase molecule (sticks), each broadened by a 10~nm Gaussian equal to
+  the emission slit for display. (c) Unpolarized Raman spectrum of 32 water
+  molecules from 10~ps of BLYP-D3 molecular dynamics at 300~K (thin line), and
+  the same spectrum convolved with a 10~nm triangular slit function (thick
+  line). No frequency scaling is applied to either calculation.}
+  \label{fig:spectra-three-arms}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{O--H stretch band position at 350~nm excitation. $\Delta$ is the
+  emission-wavelength difference from the measured mean (395.2~nm).}
+  \label{tab:peaks}
+  \begin{tabular}{lrrr}
+    \toprule
+    Source & Raman shift (\wn) & Emission (nm) & $\Delta$ (nm) \\
+    \midrule
+    Measurement, technical mean ($n=5$) & $3{,}268 \pm 70$ & $395.2 \pm 1.1$ & --- \\
+    Instrument guide & 3{,}383 & 397.0 & $+1.8$ \\
+    \midrule
+    Liquid AIMD, band maximum & 3{,}322 & 396.05 & $+0.85$ \\
+    \quad intensity-weighted centroid, 2{,}800--3{,}800~\wn & 3{,}335 & 396.25 & $+1.05$ \\
+    \quad maximum after 10~nm slit convolution & 3{,}344 & 396.40 & $+1.20$ \\
+    \midrule
+    Gas-phase monomer, symmetric stretch (harmonic) & 3{,}791 & 403.55 & $+8.35$ \\
+    Gas-phase $\nu_1$, experiment \citep{shimanouchi1972} & 3{,}657 & 401.37 & $+6.17$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Where the monomer gap comes from.} The 524~\wn{} between the
+monomer and the measurement has two parts (Figure~\ref{fig:peak-ladder}). The
+measured gas-phase fundamental $\nu_1$ is 3{,}657~\wn{}
+\citep{shimanouchi1972}, so 134~\wn{} of the gap separates our harmonic value
+from the real isolated molecule; this part mixes anharmonicity with method and
+basis-set error, and we do not try to split it. The remaining 389~\wn{} is the
+shift from gas to liquid. The liquid simulation reproduces that shift to
+within the measurement scatter, without being told anything about the
+measurement.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.82\linewidth]{peak-ladder.pdf}
+  \caption{O--H stretch position in Raman shift for each source in
+  Table~\ref{tab:peaks}, from the isolated harmonic molecule (top) to the
+  measured liquid (bottom). Labels give the value in \wn. The error bar on the
+  measurement is $\pm1$~s.d.\ over five technical replicates (70~\wn, from
+  1.1~nm at 395~nm). The guide is the instrument's 397~nm reference value.}
+  \label{fig:peak-ladder}
+\end{figure}
+
+\section{Discussion}
+
+The agreement in Table~\ref{tab:peaks} should be read at the resolution of the
+measurement. The spectrometer samples every 2~nm through a 10~nm slit, and the
+replicate maxima scatter by 1.1~nm, so the data cannot distinguish 396.05~nm
+from 395.2~nm. What they do show is that the liquid simulation lands inside the
+measured band maximum's uncertainty while the gas-phase calculation lands
+about 7.6 standard deviations away.
+
+Three caveats bound the claim. First, the simulated band is narrower than the
+measured one: 12.6~nm after slit convolution against 14.1~nm measured. A box
+of 32 molecules, 10~ps of sampling, and classical nuclei all plausibly narrow
+the band, and we have one run, so we cannot say which dominates. Second, BLYP
+with classical nuclei has known errors in the hydrogen-bond network whose
+effects on the stretch frequency may partly cancel; agreement for one
+functional at one box size is not by itself evidence that the functional is
+right. Third, we did not correct the spectrum for the frequency shift of the
+Verlet integrator; at a 0.5~fs step this is about 14~\wn{} (0.2~nm) and would
+move the simulated peak slightly toward the measurement.
+
+The more transferable result may be procedural. An earlier analysis sampled
+the trajectory every 10~fs, which puts the Nyquist limit at 1{,}668~\wn{},
+below the entire O--H band (Figure~\ref{fig:aimd-full-spectrum}). The pipeline
+completed and produced a spectrum, just not one containing the stretch. The
+workflow now checks the sampling interval, the TRAVIS input files, and the
+output file names before any multi-day run starts; the final analysis samples
+every 4~fs (Nyquist limit 4{,}169~\wn). The next step is liquid ammonia, using
+the same checks.
+
+\section{Materials and methods}
+
+\paragraph{Measurement.} Distilled water in a UV quartz cuvette was measured on
+a PerkinElmer LS~55 with a home-built cuvette fixture: excitation 350~nm,
+emission 380--420~nm in 2~nm steps at 120~nm/min, 10~nm slits. Series
+20261103-1629 contains one sanity run, five technical replicates, and five
+re-seated replicates \citep{spectrometerlab}. We compare against the technical
+replicates because re-seating the cuvette changes intensity by more than the
+band shape. Each spectrum is blank-corrected, the replicates are averaged, and
+a straight line fitted to 380--386 and 410--420~nm is subtracted. Peak
+positions are the per-run maxima recorded in the published run metadata.
+
+\paragraph{Stokes conversion.} A Raman shift $\Delta\tilde\nu$ (\wn) at
+excitation wavelength $\lambda_\mathrm{ex}$ (nm) appears at emission wavelength
+\begin{equation}
+  \frac{1}{\lambda_\mathrm{em}} = \frac{1}{\lambda_\mathrm{ex}}
+    - \frac{\Delta\tilde\nu}{10^{7}}.
+  \label{eq:stokes}
+\end{equation}
+Both calculations are mapped with Eq.~\eqref{eq:stokes} at
+$\lambda_\mathrm{ex} = 350$~nm; no other transformation is applied to their
+frequencies.
+
+\paragraph{Gas-phase monomer.} One water molecule was optimized with geomeTRIC
+\citep{geometric2016} and treated with B3LYP \citep{becke1993,lyp1988} in the
+def2-SVP basis \citep{weigend2005} in PySCF \citep{pyscf2020}. Harmonic
+frequencies come from the analytic Hessian; there are no imaginary modes.
+Raman activities $45\bar\alpha'^2 + 7\gamma'^2$ come from finite-field
+polarizabilities at nuclear displacements of $\pm0.01$~bohr along each normal
+mode. We do not apply a frequency scale factor: published B3LYP factors
+\citep{scott1996} are fitted for other basis sets and do not model hydrogen
+bonding.
+
+\paragraph{Liquid simulation.} Thirty-two water molecules in a cubic box of
+side 9.856~\AA{} (1.0~g\,cm$^{-3}$) were first equilibrated for 1~ns at 300~K
+with the SPC/E model \citep{spce1987} in GROMACS \citep{gromacs2015}. CP2K
+\citep{cp2k2020} then ran Born--Oppenheimer molecular dynamics with BLYP
+\citep{becke1988,lyp1988} and D3 dispersion \citep{grimme2010},
+DZVP-MOLOPT-SR-GTH basis sets \citep{molopt2007}, GTH pseudopotentials
+\citep{gth1996}, a 400~Ry density cutoff, and a 0.5~fs time step, in the NVT
+ensemble at 300~K with a CSVR thermostat \citep{bussi2007} (100~fs time
+constant). After 1~ps of equilibration, 10~ps of production wrote maximally
+localized Wannier centers \citep{marzari1997} at every step.
+
+\paragraph{Raman spectrum.} TRAVIS \citep{brehm2011,brehm2020} computed the
+Raman spectrum by the finite-field method of \citet{thomas2013}. Every eighth
+production frame (4~fs, 2{,}501 frames) was recomputed in CP2K under an
+electric field of $5\times10^{-4}$~a.u.\ along $x$, and the polarizability was
+obtained by forward difference of the Wannier-center dipole. For an isotropic
+liquid, one field direction with isotropic averaging is sufficient. The
+polarizability autocorrelation used a depth of 2{,}048 frames (8.2~ps), and
+the unpolarized spectrum was evaluated at 300~K. The O--H band maximum is the
+largest value in 2{,}800--3{,}800~\wn.
+
+\paragraph{Robustness of the simulated peak.} We define
+the simulated band position three ways (Table~\ref{tab:peaks}): the raw
+maximum; the intensity-weighted centroid over 2{,}800--3{,}800~\wn; and the
+maximum after converting to intensity per unit wavelength and convolving with
+a 10~nm triangular slit function, which mimics the emission monochromator.
+TRAVIS weights the cross section for a 500~nm laser; re-weighting by
+$[(\tilde\nu_0 - \Delta\tilde\nu)/(\tilde\nu_\mathrm{T} - \Delta\tilde\nu)]^4$
+for $\tilde\nu_0$ at 350~nm leaves the maximum unchanged at 3{,}322~\wn.
+
+\paragraph{Computing cost.} On one workstation (24 CPU cores and an NVIDIA RTX
+5060~Ti), the full liquid calculation took about 145~h: 35~s for the
+classical equilibration, 12.8~h for CP2K equilibration, 120.4~h for
+production, and 10.9~h for the finite-field frames; TRAVIS and the comparison
+take minutes. The monomer calculation takes minutes on a laptop.
+
+\paragraph{Data and code availability.} \sloppy Inputs, scripts, the frozen run
+(20261118T035557Z), and the processed spectra are at
+\url{https://github.com/fractalclockwork/water-raman-theory}
+\citep{waterramantheory}. The figures in this paper are produced by
+\texttt{scripts/make\_paper\_figures.py}. The measured spectra are at
+\url{https://github.com/fractalclockwork/spectrometer-lab}
+\citep{spectrometerlab}. Raw trajectories are not in the repository because of
+their size.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{figure}{0}
+\section*{Supplementary information}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{aimd-full-spectrum.pdf}
+  \caption{Full unpolarized Raman spectrum of the liquid simulation, sampled
+  every 4~fs (Nyquist limit 4{,}169~\wn), normalized to its maximum above
+  200~\wn. Features: librations below 1{,}000~\wn, the bend near 1{,}650~\wn,
+  and the O--H stretch in the shaded window. The dotted line is the Nyquist
+  limit of an earlier 10~fs sampling, which excluded the stretch and was
+  discarded. Bins above 4{,}100~\wn{} are omitted: they carry a truncation
+  artifact at the Nyquist edge and lie outside the band of interest.}
+  \label{fig:aimd-full-spectrum}
+\end{figure}
+
+\end{document}
